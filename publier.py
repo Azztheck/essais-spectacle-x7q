@@ -133,7 +133,7 @@ def push():
     g = ['git', '-C', S]
     subprocess.run(g + ['add', '-A'], check=True)
     if subprocess.run(g + ['diff', '--cached', '--quiet']).returncode:
-        subprocess.run(g + ['commit', '-q', '-m', 'Notes 1 à 10 + tri par note\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'], check=True)
+        subprocess.run(g + ['commit', '-q', '-m', 'Mise à jour des essais\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'], check=True)
         subprocess.run(g + ['push', '-q', 'origin', 'main'], check=True)
         print('poussé')
     else:
