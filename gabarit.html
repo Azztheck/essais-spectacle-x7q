@@ -1,0 +1,83 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>__TITRE__</title>
+<style>
+body{margin:0;background:#0d0d0f;color:#e8e6e3;font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 16px 6px;max-width:1300px;margin:auto} h1{margin:0 0 6px;font-size:24px} header p{margin:4px 0;color:#aaa;font-size:14px}
+.barre{padding:6px 16px;display:flex;gap:8px;flex-wrap:wrap;max-width:1300px;margin:auto}
+.barre button{background:#26262b;color:#eee;border:1px solid #3a3a40;border-radius:16px;padding:6px 11px;font-size:13px}
+#liste{max-width:1300px;margin:auto;padding:6px 16px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+figure{margin:0;background:#17171a;border-radius:10px;overflow:hidden;position:relative}
+video{width:100%;display:block;aspect-ratio:16/9;background:#000}
+.poignee{position:absolute;top:6px;right:6px;z-index:3;width:46px;height:46px;border-radius:23px;background:#000a;color:#fff;font-size:26px;
+ display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+figcaption{display:none;padding:10px 12px;font-size:14px;color:#cfcac4} figcaption b{color:#fff}
+.sec{display:block;margin-top:4px;font-size:12px;color:#888}
+body.textes figcaption{display:block}
+.fantome{opacity:.35} .choisi{outline:3px solid #e0a040}
+#msg{color:#e0a040;font-size:14px;align-self:center}
+.avis{display:block;box-sizing:border-box;width:calc(100% - 12px);margin:6px;min-height:52px;resize:vertical;background:#202024;color:#eee;border:1px solid #333;border-radius:6px;padding:7px 8px;font:16px/1.35 system-ui,-apple-system,Segoe UI,sans-serif}
+.avis:focus{outline:none;border-color:#e0a040} figure.ecrit{box-shadow:0 0 0 2px #e0a040}
+a.lien{background:#e0a040;color:#111;border-radius:16px;padding:6px 12px;font-size:13px;font-weight:700;text-decoration:none}
+.passer{display:block;margin:0 6px 8px auto;background:#26262b;color:#bbb;border:1px solid #3a3a40;border-radius:14px;padding:5px 12px;font-size:13px}
+figure.passe .passer{background:#555;color:#fff} figure.fait{opacity:.45} #reste{font-size:14px;color:#e0a040;padding:0 16px;max-width:1300px;margin:auto}
+footer{color:#777;font-size:13px;text-align:center;padding:30px}
+</style></head><body><header>__ENTETE__</header>
+<div class="barre">__LIEN__<button id="ba">Envoyer mes avis</button><button id="bt">Afficher les textes</button><button id="bp">Partager cet ordre</button><button id="br">Ordre d'origine</button><span id="msg"></span></div>
+<div id="reste"></div>
+<div id="liste">
+__CARTES__
+</div><footer>Essais faits avec Claude</footer>
+<script src="sortable.min.js"></script>
+<script>
+const L = document.getElementById('liste'), K = '__CLE__', MODE = '__MODE__', TITRES = __TITRES__, KP = 'passes-essais';
+const ids = () => [...L.children].map(e => e.dataset.id);
+function appliquer(o) {
+  const tous = ids(), connus = o.filter(i => tous.includes(i)), nouveaux = tous.filter(i => !o.includes(i));
+  nouveaux.concat(connus).forEach(i => L.appendChild(L.querySelector('[data-id="' + i + '"]')));
+}
+const h = new URLSearchParams(location.hash.slice(1)).get('o'), KA = 'avis-essais';
+const o = h ? h.split(',') : JSON.parse(localStorage.getItem(K) || 'null');
+if (o) appliquer(o);
+function garder() { localStorage.setItem(K, JSON.stringify(ids())); history.replaceState(null, '', '#o=' + ids().join(',')); }
+const A = JSON.parse(localStorage.getItem(KA) || '{}');
+[...L.children].forEach(f => { const t = f.querySelector('.avis'); t.value = A[f.dataset.id] || ''; f.classList.toggle('ecrit', !!t.value.trim()); });
+L.addEventListener('input', e => {
+  if (!e.target.classList.contains('avis')) return;
+  const f = e.target.closest('figure'), v = e.target.value.trim();
+  if (v) A[f.dataset.id] = e.target.value; else delete A[f.dataset.id];
+  f.classList.toggle('ecrit', !!v); localStorage.setItem(KA, JSON.stringify(A));
+});
+document.getElementById('ba').onclick = async () => {
+  const P = JSON.parse(localStorage.getItem(KP) || '{}');
+  const l = Object.keys(TITRES).filter(i => (A[i] || '').trim() || P[i]).map(i => '- ' + TITRES[i] + ' [' + i + '] : ' + ((A[i] || '').trim() || '(pas besoin)'));
+  if (!l.length) return msg('Aucun avis écrit');
+  const t = 'Avis sur les essais vidéo (' + l.length + ')\n' + l.join('\n');
+  if (navigator.share) { try { await navigator.share({title: 'Avis essais vidéo', text: t}); } catch (e) {} }
+  else { await navigator.clipboard.writeText(t); msg('Avis copiés'); }
+};
+if (MODE === 'repondre') {
+  const P = JSON.parse(localStorage.getItem(KP) || '{}');
+  const etat = f => { const fait = !!(A[f.dataset.id] || '').trim() || !!P[f.dataset.id]; f.classList.toggle('passe', !!P[f.dataset.id]); f.classList.toggle('fait', fait); return fait; };
+  const compter = () => { const n = [...L.children].filter(f => !f.classList.contains('fait')).length; document.getElementById('reste').textContent = n ? n + ' essais à voir' : 'Tout est fait, appuie sur « Envoyer mes avis »'; };
+  const ranger = () => { [...L.children].filter(f => f.classList.contains('fait')).forEach(f => L.appendChild(f)); };
+  [...L.children].forEach(f => { const b = document.createElement('button'); b.className = 'passer'; b.textContent = 'Pas besoin'; f.insertBefore(b, f.querySelector('figcaption')); etat(f); });
+  ranger(); compter();
+  L.addEventListener('input', e => { const f = e.target.closest('figure'); if (f) { etat(f); compter(); } });
+  L.addEventListener('click', e => {
+    const b = e.target.closest('.passer'); if (!b) return;
+    const f = b.closest('figure'), id = f.dataset.id;
+    if (P[id]) delete P[id]; else P[id] = 1;
+    localStorage.setItem(KP, JSON.stringify(P)); etat(f); compter();
+    if (P[id]) { L.appendChild(f); msg('Passé'); }
+  });
+}
+new Sortable(L, {handle: '.poignee', forceFallback: true, fallbackTolerance: 3, scroll: true, scrollSensitivity: 90, scrollSpeed: 14, animation: 160, ghostClass: 'fantome', chosenClass: 'choisi', onEnd: garder});
+const msg = t => { const m = document.getElementById('msg'); m.textContent = t; setTimeout(() => m.textContent = '', 2500); };
+document.getElementById('bt').onclick = e => { const on = document.body.classList.toggle('textes'); e.target.textContent = on ? 'Cacher les textes' : 'Afficher les textes'; };
+document.getElementById('bp').onclick = async () => {
+  const u = location.origin + location.pathname + '#o=' + ids().join(',');
+  if (navigator.share) { try { await navigator.share({title: 'Essais vidéo', url: u}); } catch (e) {} }
+  else { await navigator.clipboard.writeText(u); msg('Lien copié'); }
+};
+document.getElementById('br').onclick = () => { localStorage.removeItem(K); location.href = location.pathname; };
+</script></body></html>
