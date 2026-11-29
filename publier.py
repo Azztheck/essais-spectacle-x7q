@@ -34,6 +34,23 @@ def web(src):
     return nom
 
 
+AVIS_LE = datetime.datetime(2026, 11, 29, 13, 0).timestamp()  # date des avis de priorites.json : tout rendu plus récent passe en tête
+PRIO = {k: v for k, v in json.load(open(os.path.join(S, 'priorites.json'), encoding='utf-8')).items() if not k.startswith('_')}
+
+
+def duree(nom):
+    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', os.path.join(V, nom + '.mp4')], capture_output=True, text=True)
+    try: return float(r.stdout)
+    except ValueError: return 0
+
+
+def cle(nom, mt, date):
+    """Ordre : nouveaux rendus (après AVIS_LE) tout en haut, puis essais avec avis de Noé (meilleur score en haut), puis courts sans avis (récent en haut), puis compils >= 14 s (non pour l'instant, 29/11)."""
+    if nom in PRIO: return (0, -PRIO[nom], -date)
+    if mt > AVIS_LE: return (-1, 0, -date)  # nouvel essai (après les avis) : tout en haut
+    return (2 if duree(nom) >= 14 else 1, 0, -date)
+
+
 def page():
     cartes = []
     for titre, fichiers in SECTIONS:
@@ -42,12 +59,12 @@ def page():
             nom = web(f)
             d = DESC.get(nom, {})
             t, txt = d.get('titre', nom.replace('_', ' ')), d.get('texte', '')
-            cartes.append((1e12 - SELF.index(f) if f in SELF else os.path.getmtime(f), f'''<figure data-id="{nom}"><div class="poignee" aria-label="Déplacer">⠿</div>
+            cartes.append((cle(nom, os.path.getmtime(f), 1e12 - SELF.index(f) if f in SELF else os.path.getmtime(f)), f'''<figure data-id="{nom}"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/{nom}.mp4" poster="v/{nom}.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>{html.escape(t)}</b>{('<br>' + html.escape(txt)) if txt else ''}<span class="sec">{html.escape(titre)}</span></figcaption></figure>'''))
     vus = set(); tri = []
-    for m, c in sorted(cartes, key=lambda x: -x[0]):  # le plus récent en haut
+    for m, c in sorted(cartes, key=lambda x: x[0]):  # notés (avis) d'abord, puis le plus récent, compils en bas
         if c not in vus: vus.add(c); tri.append(c)
     cartes = tri
     maj = datetime.datetime.now().strftime('%d/%m/%Y %H:%M')
@@ -73,7 +90,8 @@ body.textes figcaption{{display:block}}
 footer{{color:#777;font-size:13px;text-align:center;padding:30px}}
 </style></head><body><header><h1>Essais vidéo du spectacle</h1>
 <p>Tous les essais d'effets faits à partir des vidéos du spectacle. Ce sont des tests pour choisir une direction. Mis à jour le {maj}.</p>
-<p>Pour changer l'ordre : appuyer sur ⠿ et glisser. Sous chaque essai : écrire ce qui va ou pas (enregistré tout seul), puis « Envoyer mes avis ».</p></header>
+<p>Pour changer l'ordre : appuyer sur ⠿ et glisser. Sous chaque essai : écrire ce qui va ou pas (enregistré tout seul), puis « Envoyer mes avis ».</p>
+<p>Ordre : d'abord les essais déjà commentés (du mieux au moins bien), puis ceux sans avis, puis les compilations longues tout en bas.</p></header>
 <div class="barre"><button id="ba">Envoyer mes avis</button><button id="bt">Afficher les textes</button><button id="bp">Partager cet ordre</button><button id="br">Ordre d'origine</button><span id="msg"></span></div>
 <div id="liste">
 {chr(10).join(cartes)}
