@@ -55,6 +55,8 @@ document.getElementById('ba').onclick = async () => {
   if (navigator.share) { try { await navigator.share({title: 'Avis essais vidéo', text: t}); } catch (e) {} }
   else { await navigator.clipboard.writeText(t); msg('Avis copiés'); }
 };
+const lienR = document.querySelector('a.lien[data-ids]');
+if (lienR) { const P = JSON.parse(localStorage.getItem(KP) || '{}'), n = lienR.dataset.ids.split(',').filter(i => i && !(A[i] || '').trim() && !P[i]).length; lienR.textContent = n ? 'À répondre : ' + n + ' restants' : 'À répondre : tout est fait'; }
 if (MODE === 'repondre') {
   const P = JSON.parse(localStorage.getItem(KP) || '{}');
   const etat = f => { const fait = !!(A[f.dataset.id] || '').trim() || !!P[f.dataset.id]; f.classList.toggle('passe', !!P[f.dataset.id]); f.classList.toggle('fait', fait); return fait; };

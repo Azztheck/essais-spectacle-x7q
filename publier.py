@@ -80,7 +80,7 @@ def page():
     ecrire('index.html', 'Essais vidéo du spectacle', f"""<h1>Essais vidéo du spectacle</h1>
 <p>Les essais déjà commentés, du mieux au moins bien. Les compilations longues sont tout en bas (pas de compils pour l'instant). Mis à jour le {maj}.</p>
 <p>Pour changer l'ordre : appuyer sur ⠿ et glisser. Les avis s'enregistrent tout seuls et sont partagés avec la page « À répondre ».</p>""",
-           commentes, f'<a class="lien" href="a-repondre.html">À répondre ({len(a_repondre)})</a>', 'ordre-essais', 'tri')
+           commentes, f'<a class="lien" href="a-repondre.html" data-ids="{",".join(c.split(chr(34))[1] for c in a_repondre)}">À répondre</a>', 'ordre-essais', 'tri')
     ecrire('a-repondre.html', 'Essais à commenter', f"""<h1>À répondre</h1>
 <p>Les essais pas encore commentés : les quiz et les nouveaux en premier. Écrire ce qui va ou pas, ou « Pas besoin » si ça ne vaut pas le coup. Ce qui est fait passe en bas, grisé. Mis à jour le {maj}.</p>
 <p>À la fin : « Envoyer mes avis » (envoie aussi les avis de l'autre page).</p>""",

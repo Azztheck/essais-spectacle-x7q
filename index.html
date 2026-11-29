@@ -22,9 +22,9 @@ a.lien{background:#e0a040;color:#111;border-radius:16px;padding:6px 12px;font-si
 figure.passe .passer{background:#555;color:#fff} figure.fait{opacity:.45} #reste{font-size:14px;color:#e0a040;padding:0 16px;max-width:1300px;margin:auto}
 footer{color:#777;font-size:13px;text-align:center;padding:30px}
 </style></head><body><header><h1>Essais vidéo du spectacle</h1>
-<p>Les essais déjà commentés, du mieux au moins bien. Les compilations longues sont tout en bas (pas de compils pour l'instant). Mis à jour le 29/11/2026 13:49.</p>
+<p>Les essais déjà commentés, du mieux au moins bien. Les compilations longues sont tout en bas (pas de compils pour l'instant). Mis à jour le 29/11/2026 13:52.</p>
 <p>Pour changer l'ordre : appuyer sur ⠿ et glisser. Les avis s'enregistrent tout seuls et sont partagés avec la page « À répondre ».</p></header>
-<div class="barre"><a class="lien" href="a-repondre.html">À répondre (39)</a><button id="ba">Envoyer mes avis</button><button id="bt">Afficher les textes</button><button id="bp">Partager cet ordre</button><button id="br">Ordre d'origine</button><span id="msg"></span></div>
+<div class="barre"><a class="lien" href="a-repondre.html" data-ids="MIX_q4_10_lave_feu_effets_seuls,MIX_q4_11_avale_effets_seuls,MIX_q4_13_fin_effets_seuls,MIX_q4_14_derive_effets_seuls,MIX_q4_16_synth_effets_seuls,MIX_jet_feu_v9b_clair_effets_seuls,MIX_incandescente_lave_v9_effets_seuls,MIX_encre_de_lave_v4_effets_seuls,MIX_fin_lave_v1_effets_seuls,V14M_aura_rouges_v36_effets_seuls,MIX_v6_yan_effets_seuls,MIX_v6_lave_effets_seuls,MIX_v6_cj_effets_seuls,MIX_coul_yan_toxique_effets_seuls,MIX_coul_yan_magenta_effets_seuls,MIX_coul_aura_cyan_elec_effets_seuls,MIX_coul_aura_vert_acide_effets_seuls,MIX_coul_lave_vert_acide_effets_seuls,MIX_coul_lave_synthwave_effets_seuls,MIX_encre_de_lave_v3_effets_seuls,MIX_feu_derriere_encre_v7_effets_seuls,MIX_incandescente_mangee_encre_v7_effets_seuls,MIX_yan_de_feu_v1_effets_seuls,MIX_contrejour_yan_feu_v2_effets_seuls,V14K3_cote_a_cote,V14K1_cote_a_cote,V14K3_effets_seuls,V14K1_effets_seuls,V14A3_cote_a_cote,V14A3_effets_seuls,V14A2_cote_a_cote,V14A2_effets_seuls,V14A_cote_a_cote,V14A_effets_seuls,H04_ombre_fumee_3d,H03_nappe_fumee_3d,G19_lasers_dans_la_fumee,G11_cape_de_fumee,E4_aura_ombre_geante">À répondre</a><button id="ba">Envoyer mes avis</button><button id="bt">Afficher les textes</button><button id="bp">Partager cet ordre</button><button id="br">Ordre d'origine</button><span id="msg"></span></div>
 <div id="reste"></div>
 <div id="liste">
 <figure data-id="MIX_q4_09_yanf_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
@@ -264,6 +264,8 @@ document.getElementById('ba').onclick = async () => {
   if (navigator.share) { try { await navigator.share({title: 'Avis essais vidéo', text: t}); } catch (e) {} }
   else { await navigator.clipboard.writeText(t); msg('Avis copiés'); }
 };
+const lienR = document.querySelector('a.lien[data-ids]');
+if (lienR) { const P = JSON.parse(localStorage.getItem(KP) || '{}'), n = lienR.dataset.ids.split(',').filter(i => i && !(A[i] || '').trim() && !P[i]).length; lienR.textContent = n ? 'À répondre : ' + n + ' restants' : 'À répondre : tout est fait'; }
 if (MODE === 'repondre') {
   const P = JSON.parse(localStorage.getItem(KP) || '{}');
   const etat = f => { const fait = !!(A[f.dataset.id] || '').trim() || !!P[f.dataset.id]; f.classList.toggle('passe', !!P[f.dataset.id]); f.classList.toggle('fait', fait); return fait; };

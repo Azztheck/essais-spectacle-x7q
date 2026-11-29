@@ -22,7 +22,7 @@ a.lien{background:#e0a040;color:#111;border-radius:16px;padding:6px 12px;font-si
 figure.passe .passer{background:#555;color:#fff} figure.fait{opacity:.45} #reste{font-size:14px;color:#e0a040;padding:0 16px;max-width:1300px;margin:auto}
 footer{color:#777;font-size:13px;text-align:center;padding:30px}
 </style></head><body><header><h1>À répondre</h1>
-<p>Les essais pas encore commentés : les quiz et les nouveaux en premier. Écrire ce qui va ou pas, ou « Pas besoin » si ça ne vaut pas le coup. Ce qui est fait passe en bas, grisé. Mis à jour le 29/11/2026 13:49.</p>
+<p>Les essais pas encore commentés : les quiz et les nouveaux en premier. Écrire ce qui va ou pas, ou « Pas besoin » si ça ne vaut pas le coup. Ce qui est fait passe en bas, grisé. Mis à jour le 29/11/2026 13:52.</p>
 <p>À la fin : « Envoyer mes avis » (envoie aussi les avis de l'autre page).</p></header>
 <div class="barre"><a class="lien" href="./">← Essais commentés</a><button id="ba">Envoyer mes avis</button><button id="bt">Afficher les textes</button><button id="bp">Partager cet ordre</button><button id="br">Ordre d'origine</button><span id="msg"></span></div>
 <div id="reste"></div>
@@ -212,6 +212,8 @@ document.getElementById('ba').onclick = async () => {
   if (navigator.share) { try { await navigator.share({title: 'Avis essais vidéo', text: t}); } catch (e) {} }
   else { await navigator.clipboard.writeText(t); msg('Avis copiés'); }
 };
+const lienR = document.querySelector('a.lien[data-ids]');
+if (lienR) { const P = JSON.parse(localStorage.getItem(KP) || '{}'), n = lienR.dataset.ids.split(',').filter(i => i && !(A[i] || '').trim() && !P[i]).length; lienR.textContent = n ? 'À répondre : ' + n + ' restants' : 'À répondre : tout est fait'; }
 if (MODE === 'repondre') {
   const P = JSON.parse(localStorage.getItem(KP) || '{}');
   const etat = f => { const fait = !!(A[f.dataset.id] || '').trim() || !!P[f.dataset.id]; f.classList.toggle('passe', !!P[f.dataset.id]); f.classList.toggle('fait', fait); return fait; };
