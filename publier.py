@@ -13,7 +13,17 @@ SEL = ["MIX_q4_01_jet", "MIX_q4_02_libre", "MIX_q4_03_cj", "MIX_q4_04_pan", "MIX
        "MIX_coul_lave_vert_acide", "MIX_coul_lave_synthwave", "MIX_encre_de_lave_v3", "MIX_feu_derriere_encre_v7",
        "MIX_incandescente_mangee_encre_v7", "MIX_yan_de_feu_v1", "MIX_contrejour_yan_feu_v2", "V14M_jet_sansbord_a6", "MIX_scene1min_v5"]
 SELF = [os.path.join(T, 'gpu', 'rendus', *([] if n.startswith('V14M_') else ['mix']), n + '_effets_seuls.mp4') for n in SEL]
+DESC_NON = set(json.load(open(os.path.join(S, 'v15_non.json'), encoding='utf-8'))) if os.path.exists(os.path.join(S, 'v15_non.json')) else set()
+# Vague V15 (29/11) : seuls les clips listés dans tests_code/v15/*/LIVRE.json (validés par les agents, vus par le chef) sont publiés
+LIVF = []
+FINIS = json.load(open(os.path.join(S, 'v15_finis.json'), encoding='utf-8')) if os.path.exists(os.path.join(S, 'v15_finis.json')) else []  # thèmes vus par le chef
+for lv in [os.path.join(T, 'v15', th, 'LIVRE.json') for th in FINIS]:
+    for e in json.load(open(lv, encoding='utf-8')):
+        f = os.path.join(T, 'gpu', 'rendus', e['fichier'] + '.mp4')
+        if os.path.exists(f) and e['fichier'] not in DESC_NON:
+            LIVF.append(f); DESC.setdefault(e['fichier'], {'titre': e['titre'], 'texte': e.get('texte', '')})
 SECTIONS = [
+    ('Vague V15 (29/11)', LIVF),
     ('Feu + encre (27/11)', SELF),
     ('À voir en premier', [os.path.join(T, 'gpu', 'rendus', n) for n in ('best_of_pour_Yan.mp4', 'mini_scene_enchainee.mp4')]),
     ('Version qualité (nouveaux essais)', sorted(glob.glob(os.path.join(T, 'gpu', 'rendus', '[HV]*.mp4')))),
@@ -55,7 +65,7 @@ def page():
     cartes, titres = [], {}
     for titre, fichiers in SECTIONS:
         for f in fichiers:
-            if not os.path.exists(f) or (f not in SELF and (os.path.basename(f).startswith(EXCLURE) or not os.path.exists(os.path.join(V, os.path.basename(f))))) or os.path.splitext(os.path.basename(f))[0] in MASQUES: continue
+            if not os.path.exists(f) or (f not in SELF and f not in LIVF and (os.path.basename(f).startswith(EXCLURE) or not os.path.exists(os.path.join(V, os.path.basename(f))))) or os.path.splitext(os.path.basename(f))[0] in MASQUES: continue
             nom = web(f)
             d = DESC.get(nom, {})
             t, txt = d.get('titre', nom.replace('_', ' ')), d.get('texte', '')
