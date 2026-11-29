@@ -44,6 +44,7 @@ def page():
             t, txt = d.get('titre', nom.replace('_', ' ')), d.get('texte', '')
             cartes.append((1e12 - SELF.index(f) if f in SELF else os.path.getmtime(f), f'''<figure data-id="{nom}"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/{nom}.mp4" poster="v/{nom}.jpg" controls loop muted playsinline preload="none"></video>
+<div class="notes">{''.join(f'<button data-n="{i}">{i}</button>' for i in range(1, 11))}</div>
 <figcaption><b>{html.escape(t)}</b>{('<br>' + html.escape(txt)) if txt else ''}<span class="sec">{html.escape(titre)}</span></figcaption></figure>'''))
     vus = set(); tri = []
     for m, c in sorted(cartes, key=lambda x: -x[0]):  # le plus récent en haut
@@ -67,11 +68,18 @@ figcaption{{display:none;padding:10px 12px;font-size:14px;color:#cfcac4}} figcap
 body.textes figcaption{{display:block}}
 .fantome{{opacity:.35}} .choisi{{outline:3px solid #e0a040}}
 #msg{{color:#e0a040;font-size:14px;align-self:center}}
+.notes{{display:flex;gap:3px;padding:6px 6px 2px}}
+.notes button{{flex:1;min-width:0;height:36px;padding:0;border:1px solid #333;border-radius:6px;background:#202024;color:#bbb;font-size:15px}}
+.notes button.on{{background:#e0a040;border-color:#e0a040;color:#111;font-weight:700}}
+.notes button.sous{{background:#4a3a20;color:#e8d2a8;border-color:#5a4628}}
+.badge{{position:absolute;top:6px;left:6px;z-index:3;min-width:34px;height:34px;border-radius:17px;background:#e0a040;color:#111;font-weight:700;
+ display:none;align-items:center;justify-content:center;font-size:17px;padding:0 6px}}
+figure.note .badge{{display:flex}}
 footer{{color:#777;font-size:13px;text-align:center;padding:30px}}
 </style></head><body><header><h1>Essais vidéo du spectacle</h1>
 <p>Tous les essais d'effets faits à partir des vidéos du spectacle. Ce sont des tests pour choisir une direction. Mis à jour le {maj}.</p>
-<p>Pour changer l'ordre : appuyer sur ⠿ et glisser.</p></header>
-<div class="barre"><button id="bt">Afficher les textes</button><button id="bp">Partager cet ordre</button><button id="br">Ordre d'origine</button><span id="msg"></span></div>
+<p>Pour changer l'ordre : appuyer sur ⠿ et glisser. Noter chaque essai de 1 à 10 (re-toucher la note pour l'enlever), puis « Trier par note ».</p></header>
+<div class="barre"><button id="bn">Trier par note</button><button id="bt">Afficher les textes</button><button id="bp">Partager cet ordre</button><button id="br">Ordre d'origine</button><span id="msg"></span></div>
 <div id="liste">
 {chr(10).join(cartes)}
 </div><footer>Essais faits avec Claude</footer>
@@ -83,19 +91,40 @@ function appliquer(o) {{
   const tous = ids(), connus = o.filter(i => tous.includes(i)), nouveaux = tous.filter(i => !o.includes(i));
   nouveaux.concat(connus).forEach(i => L.appendChild(L.querySelector('[data-id="' + i + '"]')));
 }}
-const h = new URLSearchParams(location.hash.slice(1)).get('o');
+const P = new URLSearchParams(location.hash.slice(1)), h = P.get('o'), KN = 'notes-essais';
 const o = h ? h.split(',') : JSON.parse(localStorage.getItem(K) || 'null');
 if (o) appliquer(o);
-function garder() {{ localStorage.setItem(K, JSON.stringify(ids())); history.replaceState(null, '', '#o=' + ids().join(',')); }}
+let N = JSON.parse(localStorage.getItem(KN) || '{{}}');
+if (P.get('n')) {{ N = {{}}; P.get('n').split(',').forEach(x => {{ const [i, v] = x.split(':'); if (i && +v) N[i] = +v; }}); localStorage.setItem(KN, JSON.stringify(N)); }}
+const nlien = () => Object.entries(N).map(([i, v]) => i + ':' + v).join(',');
+const lien = () => '#o=' + ids().join(',') + (nlien() ? '&n=' + nlien() : '');
+function garder() {{ localStorage.setItem(K, JSON.stringify(ids())); history.replaceState(null, '', lien()); }}
+function peindre(f) {{
+  const v = N[f.dataset.id] || 0;
+  f.classList.toggle('note', !!v); f.querySelector('.badge').textContent = v || '';
+  f.querySelectorAll('.notes button').forEach(b => {{ b.classList.toggle('on', +b.dataset.n === v); b.classList.toggle('sous', +b.dataset.n < v); }});
+}}
+[...L.children].forEach(f => {{ const b = document.createElement('div'); b.className = 'badge'; f.prepend(b); peindre(f); }});
+L.addEventListener('click', e => {{
+  const b = e.target.closest('.notes button'); if (!b) return;
+  const f = b.closest('figure'), id = f.dataset.id, n = +b.dataset.n;
+  if (N[id] === n) delete N[id]; else N[id] = n;
+  localStorage.setItem(KN, JSON.stringify(N)); peindre(f); garder();
+}});
+document.getElementById('bn').onclick = () => {{
+  const pos = ids();
+  pos.slice().sort((a, b) => (N[b] || 0) - (N[a] || 0) || pos.indexOf(a) - pos.indexOf(b)).forEach(i => L.appendChild(L.querySelector('[data-id="' + i + '"]')));
+  garder(); msg(Object.keys(N).length + ' essais notés, triés'); window.scrollTo({{top: 0, behavior: 'smooth'}});
+}};
 new Sortable(L, {{handle: '.poignee', forceFallback: true, fallbackTolerance: 3, scroll: true, scrollSensitivity: 90, scrollSpeed: 14, animation: 160, ghostClass: 'fantome', chosenClass: 'choisi', onEnd: garder}});
 const msg = t => {{ const m = document.getElementById('msg'); m.textContent = t; setTimeout(() => m.textContent = '', 2500); }};
 document.getElementById('bt').onclick = e => {{ const on = document.body.classList.toggle('textes'); e.target.textContent = on ? 'Cacher les textes' : 'Afficher les textes'; }};
 document.getElementById('bp').onclick = async () => {{
-  const u = location.origin + location.pathname + '#o=' + ids().join(',');
+  const u = location.origin + location.pathname + lien();
   if (navigator.share) {{ try {{ await navigator.share({{title: 'Essais vidéo', url: u}}); }} catch (e) {{}} }}
   else {{ await navigator.clipboard.writeText(u); msg('Lien copié'); }}
 }};
-document.getElementById('br').onclick = () => {{ localStorage.removeItem(K); location.href = location.pathname; }};
+document.getElementById('br').onclick = () => {{ localStorage.removeItem(K); location.href = location.pathname + (nlien() ? '#n=' + nlien() : ''); }};
 </script></body></html>'''
     open(os.path.join(S, 'index.html'), 'w', encoding='utf-8').write(doc)
 
@@ -104,7 +133,7 @@ def push():
     g = ['git', '-C', S]
     subprocess.run(g + ['add', '-A'], check=True)
     if subprocess.run(g + ['diff', '--cached', '--quiet']).returncode:
-        subprocess.run(g + ['commit', '-q', '-m', 'Mise à jour des essais\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'], check=True)
+        subprocess.run(g + ['commit', '-q', '-m', 'Notes 1 à 10 + tri par note\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'], check=True)
         subprocess.run(g + ['push', '-q', 'origin', 'main'], check=True)
         print('poussé')
     else:
