@@ -20,257 +20,260 @@ body.textes figcaption{display:block}
 a.lien{background:#e0a040;color:#111;border-radius:16px;padding:6px 12px;font-size:13px;font-weight:700;text-decoration:none}
 .passer{display:block;margin:0 6px 8px auto;background:#26262b;color:#bbb;border:1px solid #3a3a40;border-radius:14px;padding:5px 12px;font-size:13px}
 figure.passe .passer{background:#555;color:#fff} figure.fait{opacity:.45} #reste{font-size:14px;color:#e0a040;padding:0 16px;max-width:1300px;margin:auto}
+#onglets{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:1300px;margin:auto;position:sticky;top:0;z-index:5;background:#0d0d0fee}
+#onglets button{flex:none;background:#26262b;color:#ddd;border:1px solid #3a3a40;border-radius:16px;padding:7px 12px;font-size:14px}
+#onglets button.on{background:#e0a040;color:#111;font-weight:700}
 footer{color:#777;font-size:13px;text-align:center;padding:30px}
 </style></head><body><header><h1>À répondre</h1>
-<p>Les essais pas encore commentés : les quiz et les nouveaux en premier. Écrire ce qui va ou pas, ou « Pas besoin » si ça ne vaut pas le coup. Ce qui est fait passe en bas, grisé. Mis à jour le 29/11/2026 21:15.</p>
+<p>Les essais pas encore commentés : les quiz et les nouveaux en premier. Écrire ce qui va ou pas, ou « Pas besoin » si ça ne vaut pas le coup. Ce qui est fait passe en bas, grisé. Mis à jour le 29/11/2026 23:31.</p>
 <p>À la fin : « Envoyer mes avis » (envoie aussi les avis de l'autre page).</p></header>
 <div class="barre"><a class="lien" href="./">← Essais commentés</a><button id="ba">Envoyer mes avis</button><button id="bt">Afficher les textes</button><button id="bp">Partager cet ordre</button><button id="br">Ordre d'origine</button><span id="msg"></span></div>
-<div id="reste"></div>
+<div id="onglets"></div><div id="reste"></div>
 <div id="liste">
 <figure data-id="V16T_compare4_200s_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V16T_compare4_200s_v1.mp4" poster="v/V16T_compare4_200s_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Test vidéo 18 : comparaison 4 cases (200,9-205,9 s)</b><br>En haut à gauche l&#x27;original, en haut à droite les particules extraites (gris = caché par Yan), en bas à gauche la re-synthèse par le moteur, en bas à droite l&#x27;hybride (vraies particules + moteur dans les trous). 5 s tirées au hasard : début de la chevelure.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Test vidéo 18 : comparaison 4 cases (200,9-205,9 s)</b><br>En haut à gauche l&#x27;original, en haut à droite les particules extraites (gris = caché par Yan), en bas à gauche la re-synthèse par le moteur, en bas à droite l&#x27;hybride (vraies particules + moteur dans les trous). 5 s tirées au hasard : début de la chevelure.<span class="sec">Particules vidéo 18</span></figcaption></figure>
 <figure data-id="V16T_hybride_200s_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V16T_hybride_200s_v1.mp4" poster="v/V16T_hybride_200s_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Test vidéo 18 : hybride, vraies particules sans Yan</b><br>Les vraies particules filmées, nettoyées, et le moteur seulement là où Yan cachait le tissu. Défauts connus : tache trop noire à l&#x27;endroit des balles, restes de plis du tissu à gauche.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Test vidéo 18 : hybride, vraies particules sans Yan</b><br>Les vraies particules filmées, nettoyées, et le moteur seulement là où Yan cachait le tissu. Défauts connus : tache trop noire à l&#x27;endroit des balles, restes de plis du tissu à gauche.<span class="sec">Particules vidéo 18</span></figcaption></figure>
 <figure data-id="V16T_resynthese_200s_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V16T_resynthese_200s_v1.mp4" poster="v/V16T_resynthese_200s_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Test vidéo 18 : re-synthèse seule, sans Yan</b><br>Les particules refaites par le moteur, qui suit le mouvement mesuré dans la vidéo, noir sur blanc, prêtes à projeter. Les brins sont un peu plus fins et plus nets que dans l&#x27;original.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Test vidéo 18 : re-synthèse seule, sans Yan</b><br>Les particules refaites par le moteur, qui suit le mouvement mesuré dans la vidéo, noir sur blanc, prêtes à projeter. Les brins sont un peu plus fins et plus nets que dans l&#x27;original.<span class="sec">Particules vidéo 18</span></figcaption></figure>
 <figure data-id="V15Q_fenetre_fumee_haut_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15Q_fenetre_fumee_haut_v1.mp4" poster="v/V15Q_fenetre_fumee_haut_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Le feu de la fenêtre s&#x27;échappe en fumée</b><br>Yan fenêtre sur le feu (essai 9,5) dont le feu s&#x27;échappe par le haut de la silhouette en volutes de fumée rouge simulées, avec des braises portées par la même fumée ; limité par le haut du cadre (tête proche du bord).<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Le feu de la fenêtre s&#x27;échappe en fumée</b><br>Yan fenêtre sur le feu (essai 9,5) dont le feu s&#x27;échappe par le haut de la silhouette en volutes de fumée rouge simulées, avec des braises portées par la même fumée ; limité par le haut du cadre (tête proche du bord).<span class="sec">Croisements</span></figcaption></figure>
 <figure data-id="V15Q_desint_orbite_v4"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15Q_desint_orbite_v4.mp4" poster="v/V15Q_desint_orbite_v4.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Désintégration, orbite, reformation</b><br>L&#x27;ombre de Yan part en braises du haut vers le bas, les braises tournent en anneau autour de lui, puis reviennent dessiner sa silhouette dont seul le contour reste rougeoyant (rendu plus brut que l&#x27;essai G21 aimé, fond rouge sombre).<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Désintégration, orbite, reformation</b><br>L&#x27;ombre de Yan part en braises du haut vers le bas, les braises tournent en anneau autour de lui, puis reviennent dessiner sa silhouette dont seul le contour reste rougeoyant (rendu plus brut que l&#x27;essai G21 aimé, fond rouge sombre).<span class="sec">Croisements</span></figcaption></figure>
 <figure data-id="V15R_traces_geste_v3"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15R_traces_geste_v3.mp4" poster="v/V15R_traces_geste_v3.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Traînée du geste</b><br>Un petit foyer de braises collé à la main laisse une longue traînée qui dessine le geste (bras tendu, main au chapeau).<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Traînée du geste</b><br>Un petit foyer de braises collé à la main laisse une longue traînée qui dessine le geste (bras tendu, main au chapeau).<span class="sec">Particules main</span></figcaption></figure>
 <figure data-id="V15R_aspiree_chapeau_v2"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15R_aspiree_chapeau_v2.mp4" poster="v/V15R_aspiree_chapeau_v2.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Nuée aspirée dans le chapeau</b><br>La nuée suit la main puis, vers 2,6 s, est attirée vers le chapeau, se resserre et s&#x27;éteint.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Nuée aspirée dans le chapeau</b><br>La nuée suit la main puis, vers 2,6 s, est attirée vers le chapeau, se resserre et s&#x27;éteint.<span class="sec">Particules main</span></figcaption></figure>
 <figure data-id="V15R_deux_nuees_echange_v2"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15R_deux_nuees_echange_v2.mp4" poster="v/V15R_deux_nuees_echange_v2.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Deux nuées qui s&#x27;échangent</b><br>Deux nuées de braises, une par côté (main gauche mesurée, côté droit = main dans la poche), qui se transfèrent des particules par pulsations ; très vivant mais les deux nuées se distinguent peu.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Deux nuées qui s&#x27;échangent</b><br>Deux nuées de braises, une par côté (main gauche mesurée, côté droit = main dans la poche), qui se transfèrent des particules par pulsations ; très vivant mais les deux nuées se distinguent peu.<span class="sec">Particules main</span></figcaption></figure>
 <figure data-id="V15Q_e3_orbite_v4"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15Q_e3_orbite_v4.mp4" poster="v/V15Q_e3_orbite_v4.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Braises en orbite dans la fumée noire</b><br>La fumée noire qui envahit (essai 9/10) mais les braises tournent en anneaux autour de Yan, derrière lui, avec des traînées, au lieu de flotter.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Braises en orbite dans la fumée noire</b><br>La fumée noire qui envahit (essai 9/10) mais les braises tournent en anneaux autour de Yan, derrière lui, avec des traînées, au lieu de flotter.<span class="sec">Croisements</span></figcaption></figure>
 <figure data-id="V15R_braises_main_v4"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15R_braises_main_v4.mp4" poster="v/V15R_braises_main_v4.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Braises autour de la main</b><br>Nuée de braises lumineuses sur fond sombre qui orbite autour de la vraie main gauche de Yan, s&#x27;étire en spirale quand la main file et se resserre quand elle ralentit ; derrière Yan.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Braises autour de la main</b><br>Nuée de braises lumineuses sur fond sombre qui orbite autour de la vraie main gauche de Yan, s&#x27;étire en spirale quand la main file et se resserre quand elle ralentit ; derrière Yan.<span class="sec">Particules main</span></figcaption></figure>
 <figure data-id="V15Q_spectre_braises_v2"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15Q_spectre_braises_v2.mp4" poster="v/V15Q_spectre_braises_v2.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Spectre rouge et braises qui montent</b><br>Le spectre rouge qui fume autour de l&#x27;ombre de Yan, avec trois colonnes de braises calmes qui montent derrière lui (jamais devant).<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Spectre rouge et braises qui montent</b><br>Le spectre rouge qui fume autour de l&#x27;ombre de Yan, avec trois colonnes de braises calmes qui montent derrière lui (jamais devant).<span class="sec">Croisements</span></figcaption></figure>
 <figure data-id="V15Q_croise_fenetre_spectre_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15Q_croise_fenetre_spectre_v1.mp4" poster="v/V15Q_croise_fenetre_spectre_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Fenêtre de feu et spectre qui fume</b><br>Yan est une fenêtre sur le feu (essai 9,5) et son ombre fume en volutes rouges tout autour de lui, recalées sur le même cadrage : feu dedans, fumée dehors.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Fenêtre de feu et spectre qui fume</b><br>Yan est une fenêtre sur le feu (essai 9,5) et son ombre fume en volutes rouges tout autour de lui, recalées sur le même cadrage : feu dedans, fumée dehors.<span class="sec">Croisements</span></figcaption></figure>
 <figure data-id="V15O_desint_cendre_rouge_v2"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15O_desint_cendre_rouge_v2.mp4" poster="v/V15O_desint_cendre_rouge_v2.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>L&#x27;ombre part en cendres (fond rouge)</b><br>Comme G21 mais sur fond rouge : l&#x27;ombre s&#x27;effrite en poussière noire emportée par le vent.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>L&#x27;ombre part en cendres (fond rouge)</b><br>Comme G21 mais sur fond rouge : l&#x27;ombre s&#x27;effrite en poussière noire emportée par le vent.<span class="sec">Ombre</span></figcaption></figure>
 <figure data-id="V15O_desint_encre_v4"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15O_desint_encre_v4.mp4" poster="v/V15O_desint_encre_v4.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>L&#x27;ombre se dilue en encre</b><br>L&#x27;ombre se troue puis se dissout en filets d&#x27;encre bordeaux sur fond clair.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>L&#x27;ombre se dilue en encre</b><br>L&#x27;ombre se troue puis se dissout en filets d&#x27;encre bordeaux sur fond clair.<span class="sec">Ombre</span></figcaption></figure>
 <figure data-id="V15F_B1_noire_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15F_B1_noire_v1.mp4" poster="v/V15F_B1_noire_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Fumee noire aux bords de braise</b><br>Meme scene que B mais la fumee est sombre, seuls ses bords et son coeur chaud rougeoient comme du charbon ; plus sobre et plus lourd, braises discretes.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Fumee noire aux bords de braise</b><br>Meme scene que B mais la fumee est sombre, seuls ses bords et son coeur chaud rougeoient comme du charbon ; plus sobre et plus lourd, braises discretes.<span class="sec">Fumées</span></figcaption></figure>
 <figure data-id="V15O_spectre_rouge_v2"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15O_spectre_rouge_v2.mp4" poster="v/V15O_spectre_rouge_v2.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Spectre rouge</b><br>L&#x27;ombre de Yan se met à fumer en volutes rouges lumineuses sur fond noir (spectre blanc passé en rouge).<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Spectre rouge</b><br>L&#x27;ombre de Yan se met à fumer en volutes rouges lumineuses sur fond noir (spectre blanc passé en rouge).<span class="sec">Ombre</span></figcaption></figure>
 <figure data-id="V15O_desint_braises_v3"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15O_desint_braises_v3.mp4" poster="v/V15O_desint_braises_v3.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>L&#x27;ombre se désintègre en braises</b><br>L&#x27;ombre se met à rougeoyer par les bords puis part en milliers de braises qui s&#x27;éteignent.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>L&#x27;ombre se désintègre en braises</b><br>L&#x27;ombre se met à rougeoyer par les bords puis part en milliers de braises qui s&#x27;éteignent.<span class="sec">Ombre</span></figcaption></figure>
 <figure data-id="V15O_ombre_fumee_rouge_v2"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15O_ombre_fumee_rouge_v2.mp4" poster="v/V15O_ombre_fumee_rouge_v2.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Ombre → fumée, fond rouge</b><br>L&#x27;essai A refait sans les bugs : fumée noire qui sort de l&#x27;ombre, sur fond rouge.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Ombre → fumée, fond rouge</b><br>L&#x27;essai A refait sans les bugs : fumée noire qui sort de l&#x27;ombre, sur fond rouge.<span class="sec">Ombre</span></figcaption></figure>
 <figure data-id="V15F_E1_relie_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15F_E1_relie_v1.mp4" poster="v/V15F_E1_relie_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Les LED reliees par un fil de fumee</b><br>Meme passage que E1 mais la fumee est aussi emise le long des segments qui relient les LED : un panache plus dense et plus epais qui suit le geste, au lieu de petits points qui fument.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Les LED reliees par un fil de fumee</b><br>Meme passage que E1 mais la fumee est aussi emise le long des segments qui relient les LED : un panache plus dense et plus epais qui suit le geste, au lieu de petits points qui fument.<span class="sec">Fumées</span></figcaption></figure>
 <figure data-id="V15F_E5_fumee_filmee_v2"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15F_E5_fumee_filmee_v2.mp4" poster="v/V15F_E5_fumee_filmee_v2.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Vraie fumee qui monte du bas du tissu</b><br>Une vraie fumee filmee (Pexels), sombre devant un fond rouge profond, dont le front monte depuis le bas du tissu ; braises nees dans la fumee et portees par son flux ; Yan detoure devant, rien ne passe devant lui. Pas de bord de clip visible.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Vraie fumee qui monte du bas du tissu</b><br>Une vraie fumee filmee (Pexels), sombre devant un fond rouge profond, dont le front monte depuis le bas du tissu ; braises nees dans la fumee et portees par son flux ; Yan detoure devant, rien ne passe devant lui. Pas de bord de clip visible.<span class="sec">Fumées</span></figcaption></figure>
 <figure data-id="V15D_avant_apres_detourage_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15D_avant_apres_detourage_v1.mp4" poster="v/V15D_avant_apres_detourage_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Avant / après le détourage</b><br>Planche 5 s : à gauche l&#x27;ancien Yan (lambeaux, pieds coupés), à droite le nouveau, sur l&#x27;aura puis sur le feu en contre-jour.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Avant / après le détourage</b><br>Planche 5 s : à gauche l&#x27;ancien Yan (lambeaux, pieds coupés), à droite le nouveau, sur l&#x27;aura puis sur le feu en contre-jour.<span class="sec">Détourage</span></figcaption></figure>
 <figure data-id="V15D_E3_derriere_v2"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15D_E3_derriere_v2.mp4" poster="v/V15D_E3_derriere_v2.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Fumée noire qui envahit, particules derrière Yan</b><br>E3 (fumée noire qui avale le fond orange) avec Yan vraiment animé (la vidéo 15 : bras tendu, main au chapeau) et les braises qui passent DERRIÈRE lui au lieu de devant.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Fumée noire qui envahit, particules derrière Yan</b><br>E3 (fumée noire qui avale le fond orange) avec Yan vraiment animé (la vidéo 15 : bras tendu, main au chapeau) et les braises qui passent DERRIÈRE lui au lieu de devant.<span class="sec">Détourage</span></figcaption></figure>
 <figure data-id="V15O_couleurs_chaud_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15O_couleurs_chaud_v1.mp4" poster="v/V15O_couleurs_chaud_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Ombre en couleurs : rouge et or</b><br>G23 avec une nouvelle palette : encres rouge et orange qui sortent de l&#x27;ombre sur fond crème.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Ombre en couleurs : rouge et or</b><br>G23 avec une nouvelle palette : encres rouge et orange qui sortent de l&#x27;ombre sur fond crème.<span class="sec">Ombre</span></figcaption></figure>
 <figure data-id="V15O_couleurs_rbo_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15O_couleurs_rbo_v1.mp4" poster="v/V15O_couleurs_rbo_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Ombre en couleurs : bordeaux et or</b><br>Même idée, palette rouge bordeaux + or.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Ombre en couleurs : bordeaux et or</b><br>Même idée, palette rouge bordeaux + or.<span class="sec">Ombre</span></figcaption></figure>
 <figure data-id="V15D_cj_feu_nette_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15D_cj_feu_nette_v1.mp4" poster="v/V15D_cj_feu_nette_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Yan en contre-jour devant le feu, net</b><br>Même feu que &#x27;Yan dans l&#x27;anneau de feu&#x27; (flammes belles) mais Yan est maintenant détouré proprement, plein cadre, pieds jusqu&#x27;en bas, doigts et bras sans lambeaux.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Yan en contre-jour devant le feu, net</b><br>Même feu que &#x27;Yan dans l&#x27;anneau de feu&#x27; (flammes belles) mais Yan est maintenant détouré proprement, plein cadre, pieds jusqu&#x27;en bas, doigts et bras sans lambeaux.<span class="sec">Détourage</span></figcaption></figure>
 <figure data-id="V15F_B4_braises_calmes_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15F_B4_braises_calmes_v1.mp4" poster="v/V15F_B4_braises_calmes_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Braises calmes qui montent en colonnes</b><br>Seulement des braises (petites nettes + grosses floues) qui montent en tourbillonnant en trois colonnes sur une fumee presque invisible : tres calme, braises chaudes qui scintillent et s&#x27;eteignent.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Braises calmes qui montent en colonnes</b><br>Seulement des braises (petites nettes + grosses floues) qui montent en tourbillonnant en trois colonnes sur une fumee presque invisible : tres calme, braises chaudes qui scintillent et s&#x27;eteignent.<span class="sec">Fumées</span></figcaption></figure>
 <figure data-id="V15F_B2_fumee_filmee_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15F_B2_fumee_filmee_v1.mp4" poster="v/V15F_B2_fumee_filmee_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Fumee filmee teintee en rouge</b><br>Deux vraies bouffees de fumee (Pexels) teintees en rouge qui se rejoignent, detail renforce ; les braises naissent dans la fumee claire et suivent son flux optique, donc liees a elle (l&#x27;essai B etait 100 % simule).<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Fumee filmee teintee en rouge</b><br>Deux vraies bouffees de fumee (Pexels) teintees en rouge qui se rejoignent, detail renforce ; les braises naissent dans la fumee claire et suivent son flux optique, donc liees a elle (l&#x27;essai B etait 100 % simule).<span class="sec">Fumées</span></figcaption></figure>
 <figure data-id="V15F_B3_hybride_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15F_B3_hybride_v1.mp4" poster="v/V15F_B3_hybride_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Une trainee de fumee qui dessine un S</b><br>Une seule source dessine un S en laissant une longue trainee ; la forme vient de la simulation, le grain fin d&#x27;une vraie fumee filmee, avec braises portees par la fumee. Plus de deux mains, un seul geste continu.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Une trainee de fumee qui dessine un S</b><br>Une seule source dessine un S en laissant une longue trainee ; la forme vient de la simulation, le grain fin d&#x27;une vraie fumee filmee, avec braises portees par la fumee. Plus de deux mains, un seul geste continu.<span class="sec">Fumées</span></figcaption></figure>
 <figure data-id="V15D_aura_nette_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15D_aura_nette_v1.mp4" poster="v/V15D_aura_nette_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Aura rouge brume, Yan net</b><br>L&#x27;aura v30 que tu trouves magnifique (halos rouge brume autour de l&#x27;ombre), mais refaite avec le nouveau détourage : Yan noir profond, doigts en griffes, chapeau et bras nets, plus de lambeaux ; les 3 dernières secondes de la source étant elles-mêmes floues, le bras gauche s&#x27;estompe en fin de clip.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Aura rouge brume, Yan net</b><br>L&#x27;aura v30 que tu trouves magnifique (halos rouge brume autour de l&#x27;ombre), mais refaite avec le nouveau détourage : Yan noir profond, doigts en griffes, chapeau et bras nets, plus de lambeaux ; les 3 dernières secondes de la source étant elles-mêmes floues, le bras gauche s&#x27;estompe en fin de clip.<span class="sec">Détourage</span></figcaption></figure>
 <figure data-id="V15E_lave_developpee_v2"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15E_lave_developpee_v2.mp4" poster="v/V15E_lave_developpee_v2.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Lave développée sur 8 s</b><br>Le début de lave1 (contours d&#x27;encre qui brillent) développé sur toute la durée : lignes de lave lisses qui se déploient sur le noir rouge, sans flammes. Les fronts sont turbulents, plus de colonne à poils.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Lave développée sur 8 s</b><br>Le début de lave1 (contours d&#x27;encre qui brillent) développé sur toute la durée : lignes de lave lisses qui se déploient sur le noir rouge, sans flammes. Les fronts sont turbulents, plus de colonne à poils.<span class="sec">Encre</span></figcaption></figure>
 <figure data-id="V15O_echos_rouge_sombre_v2"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15O_echos_rouge_sombre_v2.mp4" poster="v/V15O_echos_rouge_sombre_v2.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Échos rouges</b><br>Les échos de l&#x27;ombre traînent derrière ses gestes en rouge vif sur fond sombre.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Échos rouges</b><br>Les échos de l&#x27;ombre traînent derrière ses gestes en rouge vif sur fond sombre.<span class="sec">Ombre</span></figcaption></figure>
 <figure data-id="V15O_spectre_fin_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15O_spectre_fin_v1.mp4" poster="v/V15O_spectre_fin_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Spectre blanc, plus fin</b><br>Spectre blanc refait : volutes plus nettes et détaillées autour de l&#x27;ombre.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Spectre blanc, plus fin</b><br>Spectre blanc refait : volutes plus nettes et détaillées autour de l&#x27;ombre.<span class="sec">Ombre</span></figcaption></figure>
 <figure data-id="V15E_encre_avale_feu_v2"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15E_encre_avale_feu_v2.mp4" poster="v/V15E_encre_avale_feu_v2.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Encre noire qui avale le feu</b><br>Feu vif, une masse d&#x27;encre noire nette l&#x27;engloutit, le feu éclaire la tranche de l&#x27;encre, puis elle recule. Alpha net (plus de voile kaki ni de pixelisation) par rapport à encre_avale_feu_v6.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Encre noire qui avale le feu</b><br>Feu vif, une masse d&#x27;encre noire nette l&#x27;engloutit, le feu éclaire la tranche de l&#x27;encre, puis elle recule. Alpha net (plus de voile kaki ni de pixelisation) par rapport à encre_avale_feu_v6.<span class="sec">Encre</span></figcaption></figure>
 <figure data-id="V15P_ombre_nuee_noire_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15P_ombre_nuee_noire_v1.mp4" poster="v/V15P_ombre_nuee_noire_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Nuée noire autour de Yan</b><br>Une nuée de points noirs tourne autour de Yan sur fond rouge, derrière lui.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Nuée noire autour de Yan</b><br>Une nuée de points noirs tourne autour de Yan sur fond rouge, derrière lui.<span class="sec">Particules orbitales</span></figcaption></figure>
 <figure data-id="V15O_ombre_fumee_propre_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15O_ombre_fumee_propre_v1.mp4" poster="v/V15O_ombre_fumee_propre_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Ombre → fumée, propre</b><br>L&#x27;essai A refait proprement sur le tissu d&#x27;origine, sans cassures ni clignotement.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Ombre → fumée, propre</b><br>L&#x27;essai A refait proprement sur le tissu d&#x27;origine, sans cassures ni clignotement.<span class="sec">Ombre</span></figcaption></figure>
 <figure data-id="V15P_chapeau_braises_jet_v5"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15P_chapeau_braises_jet_v5.mp4" poster="v/V15P_chapeau_braises_jet_v5.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Jet de braises du chapeau</b><br>Les braises tournent puis jaillissent vers le haut en gerbe, comme une fontaine de feu.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Jet de braises du chapeau</b><br>Les braises tournent puis jaillissent vers le haut en gerbe, comme une fontaine de feu.<span class="sec">Particules orbitales</span></figcaption></figure>
 <figure data-id="V15E_feu_dans_lave_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15E_feu_dans_lave_v1.mp4" poster="v/V15E_feu_dans_lave_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Feu dans l&#x27;encre de lave</b><br>Le feu vit uniquement dans le corps de l&#x27;encre, entouré d&#x27;un liseré de lave, et sa lumière déborde sur le noir. Clip net, sans lignes fantômes comme dans MIX_q4_06.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Feu dans l&#x27;encre de lave</b><br>Le feu vit uniquement dans le corps de l&#x27;encre, entouré d&#x27;un liseré de lave, et sa lumière déborde sur le noir. Clip net, sans lignes fantômes comme dans MIX_q4_06.<span class="sec">Encre</span></figcaption></figure>
 <figure data-id="V15F_E1_sim_v2"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15F_E1_sim_v2.mp4" poster="v/V15F_E1_sim_v2.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Fumee qui sort des LED suivies</b><br>La fumee rouge nait des vraies LED suivies (video 14, ecran noir) et monte en colonne qui tourbillonne, braises portees par la meme fumee ; un seul groupe de LED, plus de voiles parasites par rapport a l&#x27;essai E1.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Fumee qui sort des LED suivies</b><br>La fumee rouge nait des vraies LED suivies (video 14, ecran noir) et monte en colonne qui tourbillonne, braises portees par la meme fumee ; un seul groupe de LED, plus de voiles parasites par rapport a l&#x27;essai E1.<span class="sec">Fumées</span></figcaption></figure>
 <figure data-id="V15P_ombre_braises_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15P_ombre_braises_v1.mp4" poster="v/V15P_ombre_braises_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Braises qui tournent derrière Yan</b><br>Des courants de braises tourbillonnent derrière l&#x27;ombre de Yan.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Braises qui tournent derrière Yan</b><br>Des courants de braises tourbillonnent derrière l&#x27;ombre de Yan.<span class="sec">Particules orbitales</span></figcaption></figure>
 <figure data-id="V15P_braises_orbite_main_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15P_braises_orbite_main_v1.mp4" poster="v/V15P_braises_orbite_main_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Braises en orbite autour de la main</b><br>Une nuée de braises tourne autour d&#x27;un point qui bouge, puis la force centrifuge l&#x27;étire en traînées.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Braises en orbite autour de la main</b><br>Une nuée de braises tourne autour d&#x27;un point qui bouge, puis la force centrifuge l&#x27;étire en traînées.<span class="sec">Particules orbitales</span></figcaption></figure>
 <figure data-id="V15P_nuee_vers_vortex_v2"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15P_nuee_vers_vortex_v2.mp4" poster="v/V15P_nuee_vers_vortex_v2.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Nuée aspirée en vortex</b><br>Des particules éparpillées sont aspirées en tourbillon jusqu&#x27;à former un anneau.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Nuée aspirée en vortex</b><br>Des particules éparpillées sont aspirées en tourbillon jusqu&#x27;à former un anneau.<span class="sec">Particules orbitales</span></figcaption></figure>
 <figure data-id="V15F_E5_sim_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15F_E5_sim_v1.mp4" poster="v/V15F_E5_sim_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Fumee qui monte du sol, Yan en ombre</b><br>Fumee sombre qui monte du bas du tissu devant un fond rouge profond (plus de fond jaune), braises qui montent avec elle, Yan detoure proprement devant : rien ne passe devant lui.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Fumee qui monte du sol, Yan en ombre</b><br>Fumee sombre qui monte du bas du tissu devant un fond rouge profond (plus de fond jaune), braises qui montent avec elle, Yan detoure proprement devant : rien ne passe devant lui.<span class="sec">Fumées</span></figcaption></figure>
 <figure data-id="V15Y_yanf_ouverture_det_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15Y_yanf_ouverture_det_v1.mp4" poster="v/V15Y_yanf_ouverture_det_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>La fenêtre s&#x27;ouvre de l&#x27;intérieur</b><br>Le noir de Yan reste vide, puis une braise naît au cœur du corps et le feu grandit jusqu&#x27;à remplir la silhouette ; les braises arrivent ensuite.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>La fenêtre s&#x27;ouvre de l&#x27;intérieur</b><br>Le noir de Yan reste vide, puis une braise naît au cœur du corps et le feu grandit jusqu&#x27;à remplir la silhouette ; les braises arrivent ensuite.<span class="sec">Yan fenêtre</span></figcaption></figure>
 <figure data-id="V15E_feu_dans_lave_rouge_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15E_feu_dans_lave_rouge_v1.mp4" poster="v/V15E_feu_dans_lave_rouge_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Feu dans l&#x27;encre de lave, rouge</b><br>Même idée que le précédent mais en rouge sang, d&#x27;autres masses d&#x27;encre, finit en flammes rouges.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Feu dans l&#x27;encre de lave, rouge</b><br>Même idée que le précédent mais en rouge sang, d&#x27;autres masses d&#x27;encre, finit en flammes rouges.<span class="sec">Encre</span></figcaption></figure>
 <figure data-id="V15Y_yanf_deux_mondes_det_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15Y_yanf_deux_mondes_det_v1.mp4" poster="v/V15Y_yanf_deux_mondes_det_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Deux mondes : feu dedans, encre dehors</b><br>Dedans le feu, dehors une encre rouge sombre qui ondule lentement ; le contour de Yan sépare les deux.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Deux mondes : feu dedans, encre dehors</b><br>Dedans le feu, dehors une encre rouge sombre qui ondule lentement ; le contour de Yan sépare les deux.<span class="sec">Yan fenêtre</span></figcaption></figure>
 <figure data-id="V15Y_yanf_encre_sang_det_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15Y_yanf_encre_sang_det_v1.mp4" poster="v/V15Y_yanf_encre_sang_det_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Fenêtre sur l&#x27;encre rouge sang</b><br>Dedans, de l&#x27;encre qui coule en rouge sang avec des bords incandescents, sur fond noir ; pas de feu, rouge uniquement.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Fenêtre sur l&#x27;encre rouge sang</b><br>Dedans, de l&#x27;encre qui coule en rouge sang avec des bords incandescents, sur fond noir ; pas de feu, rouge uniquement.<span class="sec">Yan fenêtre</span></figcaption></figure>
 <figure data-id="V15Y_yanf_contour_braise_det_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15Y_yanf_contour_braise_det_v1.mp4" poster="v/V15Y_yanf_contour_braise_det_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Contour qui rougeoie comme une braise</b><br>Yan reste noir, seul son contour s&#x27;embrase par endroits comme une braise qui respire, avec quelques étincelles qui s&#x27;en détachent.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Contour qui rougeoie comme une braise</b><br>Yan reste noir, seul son contour s&#x27;embrase par endroits comme une braise qui respire, avec quelques étincelles qui s&#x27;en détachent.<span class="sec">Yan fenêtre</span></figcaption></figure>
 <figure data-id="V15F_B1_sim_v2"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15F_B1_sim_v2.mp4" poster="v/V15F_B1_sim_v2.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Fumee rouge et braises, version simulee</b><br>Comme le B aime (volutes rouges + braises) mais en 1280x720 : fumee plus riche et lumineuse, deux sources qui se rejoignent, braises chaudes portees par la meme fumee puis qui s&#x27;eteignent.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Fumee rouge et braises, version simulee</b><br>Comme le B aime (volutes rouges + braises) mais en 1280x720 : fumee plus riche et lumineuse, deux sources qui se rejoignent, braises chaudes portees par la meme fumee puis qui s&#x27;eteignent.<span class="sec">Fumées</span></figcaption></figure>
 <figure data-id="V15Y_yanf_origine_det_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15Y_yanf_origine_det_v1.mp4" poster="v/V15Y_yanf_origine_det_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Yan fenêtre sur le feu (version d&#x27;origine, nouveau détourage)</b><br>Yan est une vitre sur un feu qui tourbillonne, braises tout autour ; sans les flammes dessinées de la fin, silhouette propre de V15D (bras, mains, chapeau nets) qui bouge vraiment.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Yan fenêtre sur le feu (version d&#x27;origine, nouveau détourage)</b><br>Yan est une vitre sur un feu qui tourbillonne, braises tout autour ; sans les flammes dessinées de la fin, silhouette propre de V15D (bras, mains, chapeau nets) qui bouge vraiment.<span class="sec">Yan fenêtre</span></figcaption></figure>
 <figure data-id="V15E_encre_rouge_avale_feu_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15E_encre_rouge_avale_feu_v1.mp4" poster="v/V15E_encre_rouge_avale_feu_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Encre rouge qui avale le feu</b><br>Une encre rouge sang translucide recouvre un feu plein cadre puis recule, la tranche de l&#x27;encre prend la couleur des flammes. Version rouge de l&#x27;encre qui avale le feu.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Encre rouge qui avale le feu</b><br>Une encre rouge sang translucide recouvre un feu plein cadre puis recule, la tranche de l&#x27;encre prend la couleur des flammes. Version rouge de l&#x27;encre qui avale le feu.<span class="sec">Encre</span></figcaption></figure>
 <figure data-id="V15Y_yanf_fumee_sol_det_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15Y_yanf_fumee_sol_det_v1.mp4" poster="v/V15Y_yanf_fumee_sol_det_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Fenêtre sur la fumée rouge qui monte</b><br>Dedans, de la fumée rouge éclairée par le bas ; la même fumée rougeoie dehors et des étincelles montent du sol, un seul décor lié.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Fenêtre sur la fumée rouge qui monte</b><br>Dedans, de la fumée rouge éclairée par le bas ; la même fumée rougeoie dehors et des étincelles montent du sol, un seul décor lié.<span class="sec">Yan fenêtre</span></figcaption></figure>
 <figure data-id="V15Y_yanf_braises_bords_det_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15Y_yanf_braises_bords_det_v1.mp4" poster="v/V15Y_yanf_braises_bords_det_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Les braises s&#x27;échappent de ses bords</b><br>Même fenêtre de feu, mais les braises naissent sur le contour de la silhouette et montent : tout est lié au corps, plus de neige de braises à part.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Les braises s&#x27;échappent de ses bords</b><br>Même fenêtre de feu, mais les braises naissent sur le contour de la silhouette et montent : tout est lié au corps, plus de neige de braises à part.<span class="sec">Yan fenêtre</span></figcaption></figure>
 <figure data-id="V15P_anneau_pulse_v2"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15P_anneau_pulse_v2.mp4" poster="v/V15P_anneau_pulse_v2.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Anneau qui pulse</b><br>Un anneau de particules noires qui grandit et rétrécit comme une respiration.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Anneau qui pulse</b><br>Un anneau de particules noires qui grandit et rétrécit comme une respiration.<span class="sec">Particules orbitales</span></figcaption></figure>
 <figure data-id="V15P_nuee_ejectee_main_v2"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15P_nuee_ejectee_main_v2.mp4" poster="v/V15P_nuee_ejectee_main_v2.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Nuée éjectée par la main</b><br>La nuée suit la main puis se fait éjecter en spirale comme un voile.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Nuée éjectée par la main</b><br>La nuée suit la main puis se fait éjecter en spirale comme un voile.<span class="sec">Particules orbitales</span></figcaption></figure>
 <figure data-id="V15Y_yanf_lave_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15Y_yanf_lave_v1.mp4" poster="v/V15Y_yanf_lave_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Fenêtre sur la lave</b><br>Dedans, une croûte de lave noire aux veines incandescentes qui respire, étincelles qui partent du bord. Ancienne silhouette.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Fenêtre sur la lave</b><br>Dedans, une croûte de lave noire aux veines incandescentes qui respire, étincelles qui partent du bord. Ancienne silhouette.<span class="sec">Yan fenêtre</span></figcaption></figure>
 <figure data-id="V15E_encre_rouge_epuree_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15E_encre_rouge_epuree_v1.mp4" poster="v/V15E_encre_rouge_epuree_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Encre rouge sang épurée</b><br>Trois masses d&#x27;encre rouge sang se relaient sur un fond rouge-orange vivant (8 s). Contours nets et lisses lus sur les originaux 1080p, pas de beige ni de fond jaune, bien plus long et plus calme que MIX_q4_08.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Encre rouge sang épurée</b><br>Trois masses d&#x27;encre rouge sang se relaient sur un fond rouge-orange vivant (8 s). Contours nets et lisses lus sur les originaux 1080p, pas de beige ni de fond jaune, bien plus long et plus calme que MIX_q4_08.<span class="sec">Encre</span></figcaption></figure>
 <figure data-id="V15P_orbite_elargie_v4"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15P_orbite_elargie_v4.mp4" poster="v/V15P_orbite_elargie_v4.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Orbite qui s&#x27;élargit</b><br>Un anneau de particules noires tourne, puis le point bouge et la nuée se déforme et s&#x27;étire.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Orbite qui s&#x27;élargit</b><br>Un anneau de particules noires tourne, puis le point bouge et la nuée se déforme et s&#x27;étire.<span class="sec">Particules orbitales</span></figcaption></figure>
 <figure data-id="V15Y_yanf_fumee_braises_v1"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15Y_yanf_fumee_braises_v1.mp4" poster="v/V15Y_yanf_fumee_braises_v1.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Fenêtre sur la fumée rouge et les braises (essai B)</b><br>Fumée rouge qui se déroule dans la silhouette, braises fines qui flottent dehors. Ancienne silhouette (avant le détourage propre).<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Fenêtre sur la fumée rouge et les braises (essai B)</b><br>Fumée rouge qui se déroule dans la silhouette, braises fines qui flottent dehors. Ancienne silhouette (avant le détourage propre).<span class="sec">Yan fenêtre</span></figcaption></figure>
 <figure data-id="V15E_yan_rouge_sang_v3"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15E_yan_rouge_sang_v3.mp4" poster="v/V15E_yan_rouge_sang_v3.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Yan fenêtre en rouge sang</b><br>Silhouette de Yan en fenêtre sur un feu devenu rouge sang, braises rouges autour. Même clip que le toxique mais en rouge sang (noir, bordeaux, rouge vif) avec plus de contraste dans le corps.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Yan fenêtre en rouge sang</b><br>Silhouette de Yan en fenêtre sur un feu devenu rouge sang, braises rouges autour. Même clip que le toxique mais en rouge sang (noir, bordeaux, rouge vif) avec plus de contraste dans le corps.<span class="sec">Encre</span></figcaption></figure>
 <figure data-id="V15E_yan_rouge_braise_v3"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15E_yan_rouge_braise_v3.mp4" poster="v/V15E_yan_rouge_braise_v3.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Yan fenêtre en rouge braise</b><br>Même scène en rouge braise, plus chaud, le cœur tire vers l&#x27;orange-rouge.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Yan fenêtre en rouge braise</b><br>Même scène en rouge braise, plus chaud, le cœur tire vers l&#x27;orange-rouge.<span class="sec">Encre</span></figcaption></figure>
 <figure data-id="V15E_yan_rouge_rubis_v3"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V15E_yan_rouge_rubis_v3.mp4" poster="v/V15E_yan_rouge_rubis_v3.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>Yan fenêtre en rouge rubis</b><br>Même scène en rouge rubis/carmin, un peu plus froid et rosé que le rouge sang.<span class="sec">Vague V15 (29/11)</span></figcaption></figure>
+<figcaption><b>Yan fenêtre en rouge rubis</b><br>Même scène en rouge rubis/carmin, un peu plus froid et rosé que le rouge sang.<span class="sec">Encre</span></figcaption></figure>
 <figure data-id="MIX_q4_10_lave_feu_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/MIX_q4_10_lave_feu_effets_seuls.mp4" poster="v/MIX_q4_10_lave_feu_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
@@ -483,4 +486,22 @@ document.getElementById('bp').onclick = async () => {
   else { await navigator.clipboard.writeText(u); msg('Lien copié'); }
 };
 document.getElementById('br').onclick = () => { localStorage.removeItem(K); location.href = location.pathname; };
+
+(function () {
+  const O = document.getElementById('onglets'), PREM = ['Particules vidéo 18'];
+  const secs = [...new Set([...L.querySelectorAll('.sec')].map(e => e.textContent))];
+  secs.sort((a, b) => (PREM.includes(b) - PREM.includes(a)));
+  const choisir = s => {
+    [...O.children].forEach(b => b.classList.toggle('on', b.dataset.s === s));
+    [...L.children].forEach(f => { const x = f.querySelector('.sec'); f.style.display = (s === '*' || (x && x.textContent === s)) ? '' : 'none'; });
+    localStorage.setItem('onglet-' + K, s);
+  };
+  ['*', ...secs].forEach(s => { const b = document.createElement('button'); b.dataset.s = s;
+    b.textContent = s === '*' ? 'Tout' : s + ' (' + [...L.querySelectorAll('.sec')].filter(e => e.textContent === s).length + ')';
+    b.onclick = () => choisir(s); O.appendChild(b); });
+  if (!secs.some(s => PREM.includes(s))) { const a = document.createElement('a'); a.href = 'a-repondre.html'; a.className = 'lien'; a.style.flex = 'none';
+    a.textContent = PREM[0] + ' →'; O.prepend(a); }
+  const m = localStorage.getItem('onglet-' + K);
+  choisir(secs.includes(m) || m === '*' ? m : (secs.find(s => PREM.includes(s)) || '*'));
+})();
 </script></body></html>

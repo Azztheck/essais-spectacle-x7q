@@ -20,10 +20,13 @@ body.textes figcaption{display:block}
 a.lien{background:#e0a040;color:#111;border-radius:16px;padding:6px 12px;font-size:13px;font-weight:700;text-decoration:none}
 .passer{display:block;margin:0 6px 8px auto;background:#26262b;color:#bbb;border:1px solid #3a3a40;border-radius:14px;padding:5px 12px;font-size:13px}
 figure.passe .passer{background:#555;color:#fff} figure.fait{opacity:.45} #reste{font-size:14px;color:#e0a040;padding:0 16px;max-width:1300px;margin:auto}
+#onglets{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:1300px;margin:auto;position:sticky;top:0;z-index:5;background:#0d0d0fee}
+#onglets button{flex:none;background:#26262b;color:#ddd;border:1px solid #3a3a40;border-radius:16px;padding:7px 12px;font-size:14px}
+#onglets button.on{background:#e0a040;color:#111;font-weight:700}
 footer{color:#777;font-size:13px;text-align:center;padding:30px}
 </style></head><body><header>__ENTETE__</header>
 <div class="barre">__LIEN__<button id="ba">Envoyer mes avis</button><button id="bt">Afficher les textes</button><button id="bp">Partager cet ordre</button><button id="br">Ordre d'origine</button><span id="msg"></span></div>
-<div id="reste"></div>
+<div id="onglets"></div><div id="reste"></div>
 <div id="liste">
 __CARTES__
 </div><footer>Essais faits avec Claude</footer>
@@ -82,4 +85,22 @@ document.getElementById('bp').onclick = async () => {
   else { await navigator.clipboard.writeText(u); msg('Lien copié'); }
 };
 document.getElementById('br').onclick = () => { localStorage.removeItem(K); location.href = location.pathname; };
+
+(function () {
+  const O = document.getElementById('onglets'), PREM = ['Particules vidéo 18'];
+  const secs = [...new Set([...L.querySelectorAll('.sec')].map(e => e.textContent))];
+  secs.sort((a, b) => (PREM.includes(b) - PREM.includes(a)));
+  const choisir = s => {
+    [...O.children].forEach(b => b.classList.toggle('on', b.dataset.s === s));
+    [...L.children].forEach(f => { const x = f.querySelector('.sec'); f.style.display = (s === '*' || (x && x.textContent === s)) ? '' : 'none'; });
+    localStorage.setItem('onglet-' + K, s);
+  };
+  ['*', ...secs].forEach(s => { const b = document.createElement('button'); b.dataset.s = s;
+    b.textContent = s === '*' ? 'Tout' : s + ' (' + [...L.querySelectorAll('.sec')].filter(e => e.textContent === s).length + ')';
+    b.onclick = () => choisir(s); O.appendChild(b); });
+  if (!secs.some(s => PREM.includes(s))) { const a = document.createElement('a'); a.href = 'a-repondre.html'; a.className = 'lien'; a.style.flex = 'none';
+    a.textContent = PREM[0] + ' →'; O.prepend(a); }
+  const m = localStorage.getItem('onglet-' + K);
+  choisir(secs.includes(m) || m === '*' ? m : (secs.find(s => PREM.includes(s)) || '*'));
+})();
 </script></body></html>

@@ -15,13 +15,16 @@ SEL = ["MIX_q4_01_jet", "MIX_q4_02_libre", "MIX_q4_03_cj", "MIX_q4_04_pan", "MIX
 SELF = [os.path.join(T, 'gpu', 'rendus', *([] if n.startswith('V14M_') else ['mix']), n + '_effets_seuls.mp4') for n in SEL]
 DESC_NON = set(json.load(open(os.path.join(S, 'v15_non.json'), encoding='utf-8'))) if os.path.exists(os.path.join(S, 'v15_non.json')) else set()
 # Vague V15 (29/11) : seuls les clips listés dans tests_code/v15/*/LIVRE.json (validés par les agents, vus par le chef) sont publiés
-LIVF = []
+LIVF = []; THEME = {}  # fichier → onglet
+NOMS_TH = {'test18': 'Particules vidéo 18', 'encre': 'Encre', 'detourage': 'Détourage', 'fenetre': 'Yan fenêtre', 'fumees': 'Fumées', 'ombre': 'Ombre',
+           'particules': 'Particules orbitales', 'croise': 'Croisements', 'main': 'Particules main'}
 FINIS = json.load(open(os.path.join(S, 'v15_finis.json'), encoding='utf-8')) if os.path.exists(os.path.join(S, 'v15_finis.json')) else []  # thèmes vus par le chef
-for lv in [os.path.join(T, 'v15', th, 'LIVRE.json') for th in FINIS]:
+for th in FINIS:
+    lv = os.path.join(T, 'v15', th, 'LIVRE.json')
     for e in json.load(open(lv, encoding='utf-8')):
         f = os.path.join(T, 'gpu', 'rendus', e['fichier'] + '.mp4')
         if os.path.exists(f) and e['fichier'] not in DESC_NON:
-            LIVF.append(f); DESC.setdefault(e['fichier'], {'titre': e['titre'], 'texte': e.get('texte', '')})
+            LIVF.append(f); THEME[f] = NOMS_TH.get(th, th); DESC.setdefault(e['fichier'], {'titre': e['titre'], 'texte': e.get('texte', '')})
 SECTIONS = [
     ('Vague V15 (29/11)', LIVF),
     ('Feu + encre (27/11)', SELF),
@@ -73,7 +76,7 @@ def page():
             cartes.append((cle(nom, os.path.getmtime(f), 1e12 - SELF.index(f) if f in SELF else os.path.getmtime(f)), f'''<figure data-id="{nom}"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/{nom}.mp4" poster="v/{nom}.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
-<figcaption><b>{html.escape(t)}</b>{('<br>' + html.escape(txt)) if txt else ''}<span class="sec">{html.escape(titre)}</span></figcaption></figure>'''))
+<figcaption><b>{html.escape(t)}</b>{('<br>' + html.escape(txt)) if txt else ''}<span class="sec">{html.escape(THEME.get(f, titre))}</span></figcaption></figure>'''))
     vus = set(); vus_id = set(); commentes, a_repondre = [], []
     for k, c in sorted(cartes, key=lambda x: x[0]):
         i = c.split('"')[1]
