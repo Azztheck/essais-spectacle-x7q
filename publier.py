@@ -16,7 +16,7 @@ SELF = [os.path.join(T, 'gpu', 'rendus', *([] if n.startswith('V14M_') else ['mi
 DESC_NON = set(json.load(open(os.path.join(S, 'v15_non.json'), encoding='utf-8'))) if os.path.exists(os.path.join(S, 'v15_non.json')) else set()
 # Vague V15 (29/11) : seuls les clips listés dans tests_code/v15/*/LIVRE.json (validés par les agents, vus par le chef) sont publiés
 LIVF = []; THEME = {}  # fichier → onglet
-NOMS_TH = {'test18': 'Particules vidéo 18', 'encre': 'Encre', 'detourage': 'Détourage', 'fenetre': 'Yan fenêtre', 'fumees': 'Fumées', 'ombre': 'Ombre',
+NOMS_TH = {'entier18': 'Vidéo 18 en entier', 'test18': 'Particules vidéo 18', 'encre': 'Encre', 'detourage': 'Détourage', 'fenetre': 'Yan fenêtre', 'fumees': 'Fumées', 'ombre': 'Ombre',
            'particules': 'Particules orbitales', 'croise': 'Croisements', 'main': 'Particules main'}
 FINIS = json.load(open(os.path.join(S, 'v15_finis.json'), encoding='utf-8')) if os.path.exists(os.path.join(S, 'v15_finis.json')) else []  # thèmes vus par le chef
 for th in FINIS:

@@ -87,7 +87,7 @@ document.getElementById('bp').onclick = async () => {
 document.getElementById('br').onclick = () => { localStorage.removeItem(K); location.href = location.pathname; };
 
 (function () {
-  const O = document.getElementById('onglets'), PREM = ['Particules vidéo 18'];
+  const O = document.getElementById('onglets'), PREM = ['Vidéo 18 en entier', 'Particules vidéo 18'];
   const secs = [...new Set([...L.querySelectorAll('.sec')].map(e => e.textContent))];
   secs.sort((a, b) => (PREM.includes(b) - PREM.includes(a)));
   const choisir = s => {
