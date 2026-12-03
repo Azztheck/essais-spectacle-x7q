@@ -26,6 +26,7 @@ for th in FINIS:
         if os.path.exists(f) and e['fichier'] not in DESC_NON:
             LIVF.append(f); THEME[f] = NOMS_TH.get(th, th); DESC.setdefault(e['fichier'], {'titre': e['titre'], 'texte': e.get('texte', '')})
 SECTIONS = [
+    ('Ombre → fumée : la scène enchaînée (03/12)', [os.path.join(T, '..', 'a_voir', 'SCENE1_sequence.mp4')]),
     ('Particules : où on en est (03/12)', [os.path.join(T, '..', 'a_voir', 'V17_video18_complete.mp4')]),
     ('Vague V15 (29/11)', LIVF),
     ('Feu + encre (27/11)', SELF),
