@@ -3,7 +3,7 @@ python publier.py [--sans-push]"""
 import os, sys, glob, json, subprocess, html, datetime
 
 S = os.path.dirname(os.path.abspath(__file__)); V = os.path.join(S, 'v'); os.makedirs(V, exist_ok=True)
-T = os.path.join(S, '..', 'tests_code')
+T = os.path.join(S, '..', '..', 'tests_code')
 DESC = json.load(open(os.path.join(S, 'descriptions.json'), encoding='utf-8'))
 
 # ordre d'affichage : sections → motifs de fichiers
@@ -26,6 +26,7 @@ for th in FINIS:
         if os.path.exists(f) and e['fichier'] not in DESC_NON:
             LIVF.append(f); THEME[f] = NOMS_TH.get(th, th); DESC.setdefault(e['fichier'], {'titre': e['titre'], 'texte': e.get('texte', '')})
 SECTIONS = [
+    ('Particules : où on en est (03/12)', [os.path.join(T, '..', 'a_voir', 'V17_video18_complete.mp4')]),
     ('Vague V15 (29/11)', LIVF),
     ('Feu + encre (27/11)', SELF),
     ('À voir en premier', [os.path.join(T, 'gpu', 'rendus', n) for n in ('best_of_pour_Yan.mp4', 'mini_scene_enchainee.mp4')]),
