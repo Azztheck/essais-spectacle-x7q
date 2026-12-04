@@ -1,0 +1,152 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Essais gardés</title>
+<style>
+body{margin:0;background:#0d0d0f;color:#e8e6e3;font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 16px 6px;max-width:1300px;margin:auto} h1{margin:0 0 6px;font-size:24px} header p{margin:4px 0;color:#aaa;font-size:14px}
+.barre{padding:6px 16px;display:flex;gap:8px;flex-wrap:wrap;max-width:1300px;margin:auto}
+.barre button{background:#26262b;color:#eee;border:1px solid #3a3a40;border-radius:16px;padding:6px 11px;font-size:13px}
+#liste{max-width:1300px;margin:auto;padding:6px 16px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+figure{margin:0;background:#17171a;border-radius:10px;overflow:hidden;position:relative}
+video{width:100%;display:block;aspect-ratio:16/9;background:#000}
+.poignee{position:absolute;top:6px;right:6px;z-index:3;width:46px;height:46px;border-radius:23px;background:#000a;color:#fff;font-size:26px;
+ display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+figcaption{display:none;padding:10px 12px;font-size:14px;color:#cfcac4} figcaption b{color:#fff}
+.sec{display:block;margin-top:4px;font-size:12px;color:#888}
+body.textes figcaption{display:block}
+.fantome{opacity:.35} .choisi{outline:3px solid #e0a040}
+#msg{color:#e0a040;font-size:14px;align-self:center}
+.avis{display:block;box-sizing:border-box;width:calc(100% - 12px);margin:6px;min-height:52px;resize:vertical;background:#202024;color:#eee;border:1px solid #333;border-radius:6px;padding:7px 8px;font:16px/1.35 system-ui,-apple-system,Segoe UI,sans-serif}
+.avis:focus{outline:none;border-color:#e0a040} figure.ecrit{box-shadow:0 0 0 2px #e0a040}
+a.lien{background:#e0a040;color:#111;border-radius:16px;padding:6px 12px;font-size:13px;font-weight:700;text-decoration:none}
+.passer{display:block;margin:0 6px 8px auto;background:#26262b;color:#bbb;border:1px solid #3a3a40;border-radius:14px;padding:5px 12px;font-size:13px}
+figure.passe .passer{background:#555;color:#fff} figure.fait{opacity:.45} #reste{font-size:14px;color:#e0a040;padding:0 16px;max-width:1300px;margin:auto}
+#onglets{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:1300px;margin:auto;position:sticky;top:0;z-index:5;background:#0d0d0fee}
+#onglets button{flex:none;background:#26262b;color:#ddd;border:1px solid #3a3a40;border-radius:16px;padding:7px 12px;font-size:14px}
+#onglets button.on{background:#e0a040;color:#111;font-weight:700}
+footer{color:#777;font-size:13px;text-align:center;padding:30px}
+
+.num{position:absolute;top:6px;left:6px;z-index:3;background:#000b;color:#fff;font-weight:700;font-size:15px;border-radius:12px;padding:4px 10px;pointer-events:none}
+.coche{display:flex;align-items:center;gap:8px;width:calc(100% - 12px);margin:6px;background:#202024;color:#ccc;border:1px solid #3a3a40;border-radius:8px;padding:9px 10px;font-size:14px;text-align:left}
+.coche .bx{flex:none;width:22px;height:22px;border:2px solid #888;border-radius:5px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#111}
+figure.coche-on{box-shadow:0 0 0 3px #4fc36b} figure.coche-on .coche{background:#1d3324;color:#fff;border-color:#4fc36b} figure.coche-on .coche .bx{background:#4fc36b;border-color:#4fc36b}
+#sujet{max-width:1300px;margin:auto;padding:4px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:#4fc36b}
+#sujet button{background:#1d3324;color:#fff;border:1px solid #4fc36b;border-radius:16px;padding:6px 11px;font-size:13px} #sujet button.on{background:#4fc36b;color:#111;font-weight:700}
+.pour{margin:6px;padding:8px 10px;border-radius:8px;background:#2a2213;color:#f0c060;font-size:14px;font-weight:600}
+body.que-coches figure:not(.coche-on){display:none!important}
+</style></head><body><header><h1>Gardés</h1>
+<p>Les essais que tu as gardés, avec à quoi ils servent. Mis à jour le 04/12/2026 17:55.</p></header>
+<div class="barre"><a class="lien" href="./">← Essais commentés</a> <a class="lien" href="a-repondre.html">À répondre</a><button id="ba">Envoyer mes avis</button><button id="bt">Afficher les textes</button><button id="bp">Partager cet ordre</button><button id="br">Ordre d'origine</button><span id="msg"></span></div>
+<div id="sujet"></div><div id="onglets"></div><div id="reste"></div>
+<div id="liste">
+<figure data-id="V15Q_fenetre_fumee_haut_v1" data-n="19"><div class="poignee" aria-label="Déplacer">⠿</div>
+<video src="v/V15Q_fenetre_fumee_haut_v1.mp4" poster="v/V15Q_fenetre_fumee_haut_v1.jpg" controls loop muted playsinline preload="none"></video>
+<div class="pour">Pour : Vidéo lasers (en cours) : à placer, moment pas encore choisi</div>
+<textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
+<figcaption><b>N° 19 · Le feu de la fenêtre s&#x27;échappe en fumée</b><br>Yan fenêtre sur le feu (essai 9,5) dont le feu s&#x27;échappe par le haut de la silhouette en volutes de fumée rouge simulées, avec des braises portées par la même fumée ; limité par le haut du cadre (tête proche du bord).<span class="sec">Croisements</span></figcaption></figure>
+<figure data-id="V15O_desint_cendre_rouge_v2" data-n="28"><div class="poignee" aria-label="Déplacer">⠿</div>
+<video src="v/V15O_desint_cendre_rouge_v2.mp4" poster="v/V15O_desint_cendre_rouge_v2.jpg" controls loop muted playsinline preload="none"></video>
+<div class="pour">Pour : Une fin ou une transition</div>
+<textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
+<figcaption><b>N° 28 · L&#x27;ombre part en cendres (fond rouge)</b><br>Comme G21 mais sur fond rouge : l&#x27;ombre s&#x27;effrite en poussière noire emportée par le vent.<span class="sec">Ombre</span></figcaption></figure>
+</div><footer>Essais faits avec Claude</footer>
+<script src="sortable.min.js"></script>
+<script>
+const L = document.getElementById('liste'), K = 'ordre-gardes', MODE = 'tri', TITRES = {"SCENE1_sequence": "N° 1 · Ombre → fumée : la scène en entier (33 s)", "V17_video18_complete": "N° 2 · Particules : la scène en entier, où on en est (03/12)", "V15E_yan_rouge_sang_v3": "N° 74 · Yan fenêtre en rouge sang", "V15E_yan_rouge_rubis_v3": "N° 76 · Yan fenêtre en rouge rubis", "V15E_yan_rouge_braise_v3": "N° 75 · Yan fenêtre en rouge braise", "V15E_encre_rouge_epuree_v1": "N° 71 · Encre rouge sang épurée", "V15E_encre_rouge_avale_feu_v1": "N° 65 · Encre rouge qui avale le feu", "V15E_encre_avale_feu_v2": "N° 48 · Encre noire qui avale le feu", "V15E_lave_developpee_v2": "N° 45 · Lave développée sur 8 s", "V15E_feu_dans_lave_v1": "N° 52 · Feu dans l'encre de lave", "V15E_feu_dans_lave_rouge_v1": "N° 59 · Feu dans l'encre de lave, rouge", "V15D_aura_nette_v1": "N° 44 · Aura rouge brume, Yan net", "V15D_cj_feu_nette_v1": "N° 40 · Yan en contre-jour devant le feu, net", "V15D_E3_derriere_v2": "N° 37 · Fumée noire qui envahit, particules derrière Yan", "V15D_avant_apres_detourage_v1": "N° 36 · Avant / après le détourage", "V15Y_yanf_origine_det_v1": "N° 64 · Yan fenêtre sur le feu (version d'origine, nouveau détourage)", "V15Y_yanf_braises_bords_det_v1": "N° 67 · Les braises s'échappent de ses bords", "V15Y_yanf_fumee_sol_det_v1": "N° 66 · Fenêtre sur la fumée rouge qui monte", "V15Y_yanf_ouverture_det_v1": "N° 58 · La fenêtre s'ouvre de l'intérieur", "V15Y_yanf_contour_braise_det_v1": "N° 62 · Contour qui rougeoie comme une braise", "V15Y_yanf_encre_sang_det_v1": "N° 61 · Fenêtre sur l'encre rouge sang", "V15Y_yanf_deux_mondes_det_v1": "N° 60 · Deux mondes : feu dedans, encre dehors", "V15Y_yanf_fumee_braises_v1": "N° 73 · Fenêtre sur la fumée rouge et les braises (essai B)", "V15Y_yanf_lave_v1": "N° 70 · Fenêtre sur la lave", "V15F_B1_sim_v2": "N° 63 · Fumee rouge et braises, version simulee", "V15F_E5_sim_v1": "N° 57 · Fumee qui monte du sol, Yan en ombre", "V15F_E1_sim_v2": "N° 53 · Fumee qui sort des LED suivies", "V15F_B2_fumee_filmee_v1": "N° 42 · Fumee filmee teintee en rouge", "V15F_B3_hybride_v1": "N° 43 · Une trainee de fumee qui dessine un S", "V15F_B4_braises_calmes_v1": "N° 41 · Braises calmes qui montent en colonnes", "V15F_E5_fumee_filmee_v2": "N° 35 · Vraie fumee qui monte du bas du tissu", "V15F_E1_relie_v1": "N° 34 · Les LED reliees par un fil de fumee", "V15F_B1_noire_v1": "N° 30 · Fumee noire aux bords de braise", "V15O_spectre_rouge_v2": "N° 31 · Spectre rouge", "V15O_spectre_fin_v1": "N° 47 · Spectre blanc, plus fin", "V15O_desint_braises_v3": "N° 32 · L'ombre se désintègre en braises", "V15O_desint_cendre_rouge_v2": "N° 28 · L'ombre part en cendres (fond rouge)", "V15O_desint_encre_v4": "N° 29 · L'ombre se dilue en encre", "V15O_ombre_fumee_rouge_v2": "N° 33 · Ombre → fumée, fond rouge", "V15O_ombre_fumee_propre_v1": "N° 50 · Ombre → fumée, propre", "V15O_echos_rouge_sombre_v2": "N° 46 · Échos rouges", "V15O_couleurs_chaud_v1": "N° 38 · Ombre en couleurs : rouge et or", "V15O_couleurs_rbo_v1": "N° 39 · Ombre en couleurs : bordeaux et or", "V15P_braises_orbite_main_v1": "N° 55 · Braises en orbite autour de la main", "V15P_chapeau_braises_jet_v5": "N° 51 · Jet de braises du chapeau", "V15P_ombre_braises_v1": "N° 54 · Braises qui tournent derrière Yan", "V15P_ombre_nuee_noire_v1": "N° 49 · Nuée noire autour de Yan", "V15P_orbite_elargie_v4": "N° 72 · Orbite qui s'élargit", "V15P_nuee_ejectee_main_v2": "N° 69 · Nuée éjectée par la main", "V15P_anneau_pulse_v2": "N° 68 · Anneau qui pulse", "V15P_nuee_vers_vortex_v2": "N° 56 · Nuée aspirée en vortex", "V15Q_croise_fenetre_spectre_v1": "N° 27 · Fenêtre de feu et spectre qui fume", "V15Q_spectre_braises_v2": "N° 26 · Spectre rouge et braises qui montent", "V15Q_e3_orbite_v4": "N° 24 · Braises en orbite dans la fumée noire", "V15Q_desint_orbite_v4": "N° 20 · Désintégration, orbite, reformation", "V15Q_fenetre_fumee_haut_v1": "N° 19 · Le feu de la fenêtre s'échappe en fumée", "V15R_braises_main_v4": "N° 25 · Braises autour de la main", "V15R_deux_nuees_echange_v2": "N° 23 · Deux nuées qui s'échangent", "V15R_traces_geste_v3": "N° 21 · Traînée du geste", "V15R_aspiree_chapeau_v2": "N° 22 · Nuée aspirée dans le chapeau", "V16N_fumee_4cases_v4": "N° 4 · v4 : fumée 84 à 118 s, nouvelle texture « membrane »", "V16N_masses_4cases_v4": "N° 3 · v4 : masses 145 à 182 s, nouvelle texture « membrane »", "V16N_chevelure_4cases_v4": "N° 8 · v4 (nuit 30/11) : toute la chevelure, avant / après", "V16N_resynthese_chevelure_v4": "N° 7 · v4 : chevelure refaite par le moteur seul, sans Yan", "V16N_hybride_chevelure_v4": "N° 6 · v4 : chevelure hybride (vraies particules + moteur dans les trous)", "V16N_test5s_compare4_v4": "N° 5 · v4 : le test de 5 s en 4 cases", "V16T_original_vs_v3": "N° 9 · Texture : original / version 3", "V16T_texture_avant_apres_v3": "N° 10 · Texture : v2 / v3", "V16T_resynthese_200s_v3": "N° 11 · Test vidéo 18 : re-synthèse v3 (texture)", "V16T_avant_apres_fluide_v2": "N° 12 · Plus fluide : avant / après", "V16T_compare4_200s_v2": "N° 14 · Test vidéo 18 : 4 cases, version fluide", "V16T_resynthese_200s_v2": "N° 15 · Test vidéo 18 : re-synthèse seule, version fluide", "V16T_hybride_200s_v2": "N° 13 · Test vidéo 18 : hybride, version fluide", "V16T_compare4_200s_v1": "N° 16 · Test vidéo 18 : comparaison 4 cases (200,9-205,9 s)", "V16T_resynthese_200s_v1": "N° 18 · Test vidéo 18 : re-synthèse seule, sans Yan", "V16T_hybride_200s_v1": "N° 17 · Test vidéo 18 : hybride, vraies particules sans Yan", "MIX_q4_01_jet_effets_seuls": "N° 140 · Quiz 1. Ouverture : le jet en vraies flammes", "MIX_q4_02_libre_effets_seuls": "N° 141 · Quiz 2. L'encre noire qui envahit le feu", "MIX_q4_03_cj_effets_seuls": "N° 136 · Quiz 3. Yan en contre-jour dans l'anneau de feu", "MIX_q4_04_pan_effets_seuls": "N° 132 · Quiz 4. Les panaches d'encre qui montent", "MIX_q4_05_lave1_effets_seuls": "N° 133 · Quiz 5. Les lignes de lave sur noir", "MIX_q4_06_feu_encre_effets_seuls": "N° 128 · Quiz 6. Flammes + encre de lave", "MIX_q4_07_lave2_effets_seuls": "N° 142 · Quiz 7. La lave qui ondule sur noir", "MIX_q4_08_rouge_effets_seuls": "N° 125 · Quiz 8. L'encre rouge sang", "MIX_q4_09_yanf_effets_seuls": "N° 116 · Quiz 9. Yan = fenêtre sur le feu", "MIX_q4_10_lave_feu_effets_seuls": "N° 77 · Quiz 10. La lave dans le feu", "MIX_q4_11_avale_effets_seuls": "N° 78 · Quiz 11. L'encre noire qui avale le feu", "MIX_q4_12_aura_effets_seuls": "N° 137 · Quiz 12. L'aura (Yan dans la brume)", "MIX_q4_13_fin_effets_seuls": "N° 79 · Quiz 13. Fin : la lave avale tout", "MIX_q4_14_derive_effets_seuls": "N° 80 · Quiz 14. Couleur qui dérive (rose)", "MIX_q4_15_toxique_effets_seuls": "N° 126 · Quiz 15. Couleur toxique (vert)", "MIX_q4_16_synth_effets_seuls": "N° 81 · Quiz 16. Couleur synthwave", "MIX_scene1min_v10_effets_seuls": "N° 149 · Scène feu + encre v10 (56 s) — la plus récente", "MIX_scene1min_v9_effets_seuls": "N° 150 · Scène feu + encre v9 (60 s)", "MIX_jet_feu_v9b_clair_effets_seuls": "N° 82 · Jet de feu v9", "MIX_incandescente_lave_v9_effets_seuls": "N° 83 · Feu + encre à liseré de lave v9", "MIX_scene1min_v8_effets_seuls": "N° 151 · Scène feu + encre v8 (58 s)", "MIX_coul_scene1min_v8_derive_effets_seuls": "N° 152 · Scène v8 — couleurs qui dérivent (feu, rose, bleu, vert, retour au feu)", "MIX_coul_scene1min_v8_toxique_effets_seuls": "N° 153 · Scène v8 — toxique (vert-cyan)", "MIX_coul_scene1min_v8_synthwave_effets_seuls": "N° 154 · Scène v8 — synthwave (violet-rose)", "MIX_scene1min_v7_effets_seuls": "N° 155 · Scène feu + encre v7 (61 s)", "MIX_encre_de_lave_v4_effets_seuls": "N° 84 · Encre de lave v4 (11 s)", "MIX_fin_lave_v1_effets_seuls": "N° 85 · Fin : contre-jour puis la lave avale tout", "MIX_scene1min_v6_effets_seuls": "N° 156 · Scène feu + encre v6 (53 s)", "MIX_couleurs_demo_effets_seuls": "N° 157 · Couleurs flashy (démo 26 s)", "V14M_aura_rouges_v36_effets_seuls": "N° 86 · Aura v36", "MIX_v6_yan_effets_seuls": "N° 87 · Yan fenêtre sur le feu", "MIX_v6_lave_effets_seuls": "N° 88 · Encre de lave", "MIX_v6_cj_effets_seuls": "N° 89 · Contre-jour Yan devant le feu", "MIX_coul_yan_toxique_effets_seuls": "N° 90 · MIX coul yan toxique effets seuls", "MIX_coul_yan_magenta_effets_seuls": "N° 91 · MIX coul yan magenta effets seuls", "MIX_coul_aura_cyan_elec_effets_seuls": "N° 92 · MIX coul aura cyan elec effets seuls", "MIX_coul_aura_vert_acide_effets_seuls": "N° 93 · MIX coul aura vert acide effets seuls", "MIX_coul_lave_vert_acide_effets_seuls": "N° 94 · MIX coul lave vert acide effets seuls", "MIX_coul_lave_synthwave_effets_seuls": "N° 95 · MIX coul lave synthwave effets seuls", "MIX_encre_de_lave_v3_effets_seuls": "N° 96 · MIX encre de lave v3 effets seuls", "MIX_feu_derriere_encre_v7_effets_seuls": "N° 97 · MIX feu derriere encre v7 effets seuls", "MIX_incandescente_mangee_encre_v7_effets_seuls": "N° 98 · MIX incandescente mangee encre v7 effets seuls", "MIX_yan_de_feu_v1_effets_seuls": "N° 99 · MIX yan de feu v1 effets seuls", "MIX_contrejour_yan_feu_v2_effets_seuls": "N° 100 · MIX contrejour yan feu v2 effets seuls", "V14M_jet_sansbord_a6_effets_seuls": "N° 138 · V14M jet sansbord a6 effets seuls", "MIX_scene1min_v5_effets_seuls": "N° 127 · Scène v5 (avant)", "best_of_pour_Yan": "N° 166 · Best of : 10 effets", "mini_scene_enchainee": "N° 167 · Mini scène enchaînée", "H02_fumee_3d_blender": "N° 143 · Fumée en vraie 3D (simulation + rendu réaliste)", "H03_nappe_fumee_3d": "N° 112 · Nappe de fumée en 3D, plus lumineuse", "H04_ombre_fumee_3d": "N° 111 · Ombre → fumée en vraie 3D", "V14A2_cote_a_cote": "N° 107 · Vidéo 14, plan 1 v2 : original | notre version", "V14A2_effets_seuls": "N° 108 · Vidéo 14, plan 1 v2 : effets seuls sur noir", "V14A3_cote_a_cote": "N° 105 · Vidéo 14, plan 1 v3 (Blender, net) : original | notre version", "V14A3_effets_seuls": "N° 106 · Vidéo 14, plan 1 v3 (Blender, net) : effets seuls", "V14A_cote_a_cote": "N° 109 · Vidéo 14, plan 1 : original | notre version", "V14A_effets_seuls": "N° 110 · Vidéo 14, plan 1 : effets seuls sur noir", "V14B2_cote_a_cote": "N° 162 · Vidéo 14, segment continu 0-20 s v2 : original | notre version", "V14B2_effets_seuls": "N° 163 · Vidéo 14, segment continu 0-20 s v2 : effets seuls", "V14B_cote_a_cote": "N° 164 · Vidéo 14, segment continu 0-20 s : original | notre version", "V14B_effets_seuls": "N° 165 · Vidéo 14, segment continu 0-20 s : effets seuls", "V14C_cote_a_cote": "N° 160 · Vidéo 14, de 20 à 43,76 s (brouillon) : à côté de l'original", "V14C_effets_seuls": "N° 161 · Vidéo 14, de 20 à 43,76 s (brouillon) : effets seuls", "V14K1_cote_a_cote": "N° 102 · V14K1 cote a cote", "V14K1_effets_seuls": "N° 104 · V14K1 effets seuls", "V14K3_cote_a_cote": "N° 101 · V14K3 cote a cote", "V14K3_effets_seuls": "N° 103 · V14K3 effets seuls", "V14_complet_cote_a_cote": "N° 158 · Vidéo 14 complète (0 à 43,76 s) : à côté de l'original", "V14_complet_effets_seuls": "N° 159 · Vidéo 14 complète (0 à 43,76 s) : effets seuls", "G01_ombre_fumee_volume": "N° 131 · Ombre qui se transforme en fumée noire", "G10_silhouette_en_feu": "N° 145 · La silhouette prend feu", "G11_cape_de_fumee": "N° 114 · Cape de fumée", "G12_fumee_noire_envahit_v2": "N° 144 · Fumée noire qui envahit (essai 2)", "G13_fumee_orange_fond_jaune": "N° 148 · Fumée orange sur fond jaune", "G14_grain_implosion_explosion": "N° 134 · Particules : implosion / explosion (essai 1)", "G14b_grain_implosion_explosion": "N° 123 · Particules : grain, implosion, explosion", "G15_echos_fantomes": "N° 130 · Échos fantômes", "G16_lasers_des_LED": "N° 146 · Lasers depuis les LED", "G18_gouttes_encre": "N° 139 · Gouttes d'encre", "G19_lasers_dans_la_fumee": "N° 113 · Lasers dans la fumée", "G21_ombre_se_desintegre": "N° 117 · L'ombre se désintègre", "G22_spectre_blanc": "N° 122 · Spectre blanc", "G23_ombre_couleurs": "N° 129 · L'Ombre et les Couleurs", "A_ombre_fumee": "N° 124 · Premier essai : ombre → fumée", "B_fumee_rouge_braises": "N° 121 · Premier essai : fumée rouge et braises", "C_anneau_fumee": "N° 135 · Premier essai : anneau de fumée", "D_particules": "N° 147 · Premier essai : particules", "E1_fumee_des_LED": "N° 120 · Premier essai : fumée depuis les LED", "E3_fumee_noire_envahit": "N° 119 · Premier essai : fumée noire qui envahit", "E4_aura_ombre_geante": "N° 115 · Premier essai : aura d'ombres", "E5_fumee_monte_etincelles": "N° 118 · Premier essai : fumée qui monte du sol"}, KP = 'passes-essais';
+const ids = () => [...L.children].map(e => e.dataset.id);
+function appliquer(o) {
+  const tous = ids(), connus = o.filter(i => tous.includes(i)), nouveaux = tous.filter(i => !o.includes(i));
+  nouveaux.concat(connus).forEach(i => L.appendChild(L.querySelector('[data-id="' + i + '"]')));
+}
+const h = new URLSearchParams(location.hash.slice(1)).get('o'), KA = 'avis-essais';
+const o = h ? h.split(',') : JSON.parse(localStorage.getItem(K) || 'null');
+if (o) appliquer(o);
+function garder() { localStorage.setItem(K, JSON.stringify(ids())); history.replaceState(null, '', '#o=' + ids().join(',')); }
+const A = JSON.parse(localStorage.getItem(KA) || '{}');
+[...L.children].forEach(f => { const t = f.querySelector('.avis'); t.value = A[f.dataset.id] || ''; f.classList.toggle('ecrit', !!t.value.trim()); });
+L.addEventListener('input', e => {
+  if (!e.target.classList.contains('avis')) return;
+  const f = e.target.closest('figure'), v = e.target.value.trim();
+  if (v) A[f.dataset.id] = e.target.value; else delete A[f.dataset.id];
+  f.classList.toggle('ecrit', !!v); localStorage.setItem(KA, JSON.stringify(A));
+});
+document.getElementById('ba').onclick = async () => {
+  const P = JSON.parse(localStorage.getItem(KP) || '{}');
+  const l = Object.keys(TITRES).filter(i => (A[i] || '').trim() || P[i]).map(i => '- ' + TITRES[i] + ' [' + i + '] : ' + ((A[i] || '').trim() || '(pas besoin)'));
+  if (!l.length) return msg('Aucun avis écrit');
+  const t = 'Avis sur les essais vidéo (' + l.length + ')\n' + l.join('\n');
+  if (navigator.share) { try { await navigator.share({title: 'Avis essais vidéo', text: t}); } catch (e) {} }
+  else { await navigator.clipboard.writeText(t); msg('Avis copiés'); }
+};
+const lienR = document.querySelector('a.lien[data-ids]');
+if (lienR) { const P = JSON.parse(localStorage.getItem(KP) || '{}'), n = lienR.dataset.ids.split(',').filter(i => i && !(A[i] || '').trim() && !P[i]).length; lienR.textContent = n ? 'À répondre : ' + n + ' restants' : 'À répondre : tout est fait'; }
+if (MODE === 'repondre') {
+  const P = JSON.parse(localStorage.getItem(KP) || '{}');
+  const etat = f => { const fait = !!(A[f.dataset.id] || '').trim() || !!P[f.dataset.id]; f.classList.toggle('passe', !!P[f.dataset.id]); f.classList.toggle('fait', fait); return fait; };
+  const compter = () => { const n = [...L.children].filter(f => !f.classList.contains('fait')).length; document.getElementById('reste').textContent = n ? n + ' essais à voir' : 'Tout est fait, appuie sur « Envoyer mes avis »'; };
+  const ranger = () => { [...L.children].filter(f => f.classList.contains('fait')).forEach(f => L.appendChild(f)); };
+  [...L.children].forEach(f => { const b = document.createElement('button'); b.className = 'passer'; b.textContent = 'Pas besoin'; f.insertBefore(b, f.querySelector('figcaption')); etat(f); });
+  ranger(); compter();
+  L.addEventListener('input', e => { const f = e.target.closest('figure'); if (f) { etat(f); compter(); } });
+  L.addEventListener('click', e => {
+    const b = e.target.closest('.passer'); if (!b) return;
+    const f = b.closest('figure'), id = f.dataset.id;
+    if (P[id]) delete P[id]; else P[id] = 1;
+    localStorage.setItem(KP, JSON.stringify(P)); etat(f); compter();
+    if (P[id]) { L.appendChild(f); msg('Passé'); }
+  });
+}
+new Sortable(L, {handle: '.poignee', forceFallback: true, fallbackTolerance: 3, scroll: true, scrollSensitivity: 90, scrollSpeed: 14, animation: 160, ghostClass: 'fantome', chosenClass: 'choisi', onEnd: garder});
+const msg = t => { const m = document.getElementById('msg'); m.textContent = t; setTimeout(() => m.textContent = '', 2500); };
+document.getElementById('bt').onclick = e => { const on = document.body.classList.toggle('textes'); e.target.textContent = on ? 'Cacher les textes' : 'Afficher les textes'; };
+document.getElementById('bp').onclick = async () => {
+  const u = location.origin + location.pathname + '#o=' + ids().join(',');
+  if (navigator.share) { try { await navigator.share({title: 'Essais vidéo', url: u}); } catch (e) {} }
+  else { await navigator.clipboard.writeText(u); msg('Lien copié'); }
+};
+document.getElementById('br').onclick = () => { localStorage.removeItem(K); location.href = location.pathname; };
+
+(function () {
+  const O = document.getElementById('onglets'), PREM = ['Vidéo 18 en entier', 'Particules vidéo 18'];
+  const secs = [...new Set([...L.querySelectorAll('.sec')].map(e => e.textContent))];
+  secs.sort((a, b) => (PREM.includes(b) - PREM.includes(a)));
+  const choisir = s => {
+    [...O.children].forEach(b => b.classList.toggle('on', b.dataset.s === s));
+    [...L.children].forEach(f => { const x = f.querySelector('.sec'); f.style.display = (s === '*' || (x && x.textContent === s)) ? '' : 'none'; });
+    localStorage.setItem('onglet-' + K, s);
+  };
+  ['*', ...secs].forEach(s => { const b = document.createElement('button'); b.dataset.s = s;
+    b.textContent = s === '*' ? 'Tout' : s + ' (' + [...L.querySelectorAll('.sec')].filter(e => e.textContent === s).length + ')';
+    b.onclick = () => choisir(s); O.appendChild(b); });
+  if (!secs.some(s => PREM.includes(s))) { const a = document.createElement('a'); a.href = 'a-repondre.html'; a.className = 'lien'; a.style.flex = 'none';
+    a.textContent = PREM[0] + ' →'; O.prepend(a); }
+  const m = localStorage.getItem('onglet-' + K);
+  choisir(secs.includes(m) || m === '*' ? m : (secs.find(s => PREM.includes(s)) || '*'));
+})();
+
+(function () {
+  const SU = {"id": "lasers-multiples", "nom": "Lasers multiples (54 s → 1 min 30)"}, KC = 'coches-' + SU.id, C = JSON.parse(localStorage.getItem(KC) || '{}'), Z = document.getElementById('sujet');
+  const n = () => Object.keys(C).length;
+  Z.innerHTML = '<span>Sujet en cours : <b>' + SU.nom + '</b> · <span id="nc"></span></span><button id="bq">Voir seulement les cochés</button><button id="be">Envoyer mes coches</button>';
+  const maj = () => document.getElementById('nc').textContent = n() + ' cochés';
+  [...L.children].forEach(f => {
+    const d = document.createElement('div'); d.className = 'num'; d.textContent = 'N° ' + f.dataset.n; f.appendChild(d);
+    const b = document.createElement('button'); b.className = 'coche'; b.innerHTML = '<span class="bx">✓</span><span>Je le garde pour : ' + SU.nom + '</span>';
+    f.insertBefore(b, f.querySelector('.avis')); f.classList.toggle('coche-on', !!C[f.dataset.id]);
+  });
+  L.addEventListener('click', e => {
+    const b = e.target.closest('.coche'); if (!b) return;
+    const f = b.closest('figure'), id = f.dataset.id;
+    if (C[id]) delete C[id]; else C[id] = 1;
+    localStorage.setItem(KC, JSON.stringify(C)); f.classList.toggle('coche-on', !!C[id]); maj();
+  });
+  document.getElementById('bq').onclick = e => { const on = document.body.classList.toggle('que-coches'); e.target.classList.toggle('on', on); };
+  document.getElementById('be').onclick = async () => {
+    const l = Object.keys(C).map(i => '- ' + (TITRES[i] || i) + ' [' + i + ']' + ((A[i] || '').trim() ? ' : ' + A[i].trim() : ''));
+    if (!l.length) return msg('Rien de coché');
+    const t = 'Coches pour « ' + SU.nom + ' » (' + l.length + ')' + String.fromCharCode(10) + l.join(String.fromCharCode(10));
+    if (navigator.share) { try { await navigator.share({title: 'Coches essais', text: t}); } catch (e) {} }
+    else { await navigator.clipboard.writeText(t); msg('Coches copiées'); }
+  };
+  maj();
+})();
+</script></body></html>

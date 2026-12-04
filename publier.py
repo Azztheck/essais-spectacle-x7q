@@ -97,14 +97,22 @@ def page():
                      ('__MODE__', mode), ('__TITRES__', json.dumps(titres, ensure_ascii=False)), ('__SUJET__', open(os.path.join(S, 'sujet.json'), encoding='utf-8').read().strip())):
             doc = doc.replace(a, b)
         open(os.path.join(S, fich), 'w', encoding='utf-8').write(doc)
+    # page des essais gardés par Noé (gardes.json : id + à quoi il sert), dans l'ordre du fichier
+    G = json.load(open(os.path.join(S, 'gardes.json'), encoding='utf-8'))
+    par_id = {c.split('"')[1]: c for c in commentes + a_repondre}
+    gardes = [par_id[g['id']].replace('<textarea', '<div class="pour">Pour : ' + html.escape(g['pour']) + '</div>\n<textarea', 1) for g in G if g['id'] in par_id]
+    LG = f' <a class="lien" href="gardes.html">Gardés ({len(gardes)})</a>'
     ecrire('index.html', 'Essais vidéo du spectacle', f"""<h1>Essais vidéo du spectacle</h1>
 <p>Les essais déjà commentés, du mieux au moins bien. Les compilations longues sont tout en bas (pas de compils pour l'instant). Mis à jour le {maj}.</p>
 <p>Pour changer l'ordre : appuyer sur ⠿ et glisser. Les avis s'enregistrent tout seuls et sont partagés avec la page « À répondre ».</p>""",
-           commentes, f'<a class="lien" href="a-repondre.html" data-ids="{",".join(c.split(chr(34))[1] for c in a_repondre)}">À répondre</a>', 'ordre-essais', 'tri')
+           commentes, f'<a class="lien" href="a-repondre.html" data-ids="{",".join(c.split(chr(34))[1] for c in a_repondre)}">À répondre</a>' + LG, 'ordre-essais', 'tri')
+    ecrire('gardes.html', 'Essais gardés', f"""<h1>Gardés</h1>
+<p>Les essais que tu as gardés, avec à quoi ils servent. Mis à jour le {maj}.</p>""",
+           gardes, '<a class="lien" href="./">← Essais commentés</a> <a class="lien" href="a-repondre.html">À répondre</a>', 'ordre-gardes', 'tri')
     ecrire('a-repondre.html', 'Essais à commenter', f"""<h1>À répondre</h1>
 <p>Les essais pas encore commentés : les quiz et les nouveaux en premier. Écrire ce qui va ou pas, ou « Pas besoin » si ça ne vaut pas le coup. Ce qui est fait passe en bas, grisé. Mis à jour le {maj}.</p>
 <p>À la fin : « Envoyer mes avis » (envoie aussi les avis de l'autre page).</p>""",
-           a_repondre, '<a class="lien" href="./">← Essais commentés</a>', 'ordre-repondre', 'repondre')
+           a_repondre, '<a class="lien" href="./">← Essais commentés</a>' + LG, 'ordre-repondre', 'repondre')
 
 
 def push():
