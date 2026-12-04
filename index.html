@@ -341,9 +341,7 @@ document.getElementById('br').onclick = () => { localStorage.removeItem(K); loca
   document.getElementById('be').onclick = async () => {
     const l = Object.keys(C).map(i => '- ' + (TITRES[i] || i) + ' [' + i + ']' + ((A[i] || '').trim() ? ' : ' + A[i].trim() : ''));
     if (!l.length) return msg('Rien de coché');
-    const t = 'Coches pour « ' + SU.nom + ' » (' + l.length + ')
-' + l.join('
-');
+    const t = 'Coches pour « ' + SU.nom + ' » (' + l.length + ')' + String.fromCharCode(10) + l.join(String.fromCharCode(10));
     if (navigator.share) { try { await navigator.share({title: 'Coches essais', text: t}); } catch (e) {} }
     else { await navigator.clipboard.writeText(t); msg('Coches copiées'); }
   };
