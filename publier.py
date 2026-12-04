@@ -79,7 +79,7 @@ def page():
             if nom not in NUM: NUM[nom] = max(NUM.values(), default=0) + 1
             t = f'N° {NUM[nom]} · {t}'
             titres[nom] = t
-            cartes.append((cle(nom, os.path.getmtime(f), 1e12 - SELF.index(f) if f in SELF else os.path.getmtime(f)), f'''<figure data-id="{nom}"><div class="poignee" aria-label="Déplacer">⠿</div>
+            cartes.append((cle(nom, os.path.getmtime(f), 1e12 - SELF.index(f) if f in SELF else os.path.getmtime(f)), f'''<figure data-id="{nom}" data-n="{NUM[nom]}"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/{nom}.mp4" poster="v/{nom}.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>{html.escape(t)}</b>{('<br>' + html.escape(txt)) if txt else ''}<span class="sec">{html.escape(THEME.get(f, titre))}</span></figcaption></figure>'''))
@@ -94,7 +94,7 @@ def page():
     def ecrire(fich, titre, entete, liste, lien, cle_ordre, mode):
         doc = tpl
         for a, b in (('__TITRE__', titre), ('__ENTETE__', entete), ('__CARTES__', '\n'.join(liste)), ('__LIEN__', lien), ('__CLE__', cle_ordre),
-                     ('__MODE__', mode), ('__TITRES__', json.dumps(titres, ensure_ascii=False))):
+                     ('__MODE__', mode), ('__TITRES__', json.dumps(titres, ensure_ascii=False)), ('__SUJET__', open(os.path.join(S, 'sujet.json'), encoding='utf-8').read().strip())):
             doc = doc.replace(a, b)
         open(os.path.join(S, fich), 'w', encoding='utf-8').write(doc)
     ecrire('index.html', 'Essais vidéo du spectacle', f"""<h1>Essais vidéo du spectacle</h1>

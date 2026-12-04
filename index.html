@@ -24,217 +24,225 @@ figure.passe .passer{background:#555;color:#fff} figure.fait{opacity:.45} #reste
 #onglets button{flex:none;background:#26262b;color:#ddd;border:1px solid #3a3a40;border-radius:16px;padding:7px 12px;font-size:14px}
 #onglets button.on{background:#e0a040;color:#111;font-weight:700}
 footer{color:#777;font-size:13px;text-align:center;padding:30px}
+
+.num{position:absolute;top:6px;left:6px;z-index:3;background:#000b;color:#fff;font-weight:700;font-size:15px;border-radius:12px;padding:4px 10px;pointer-events:none}
+.coche{display:flex;align-items:center;gap:8px;width:calc(100% - 12px);margin:6px;background:#202024;color:#ccc;border:1px solid #3a3a40;border-radius:8px;padding:9px 10px;font-size:14px;text-align:left}
+.coche .bx{flex:none;width:22px;height:22px;border:2px solid #888;border-radius:5px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#111}
+figure.coche-on{box-shadow:0 0 0 3px #4fc36b} figure.coche-on .coche{background:#1d3324;color:#fff;border-color:#4fc36b} figure.coche-on .coche .bx{background:#4fc36b;border-color:#4fc36b}
+#sujet{max-width:1300px;margin:auto;padding:4px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:#4fc36b}
+#sujet button{background:#1d3324;color:#fff;border:1px solid #4fc36b;border-radius:16px;padding:6px 11px;font-size:13px} #sujet button.on{background:#4fc36b;color:#111;font-weight:700}
+body.que-coches figure:not(.coche-on){display:none!important}
 </style></head><body><header><h1>Essais vidéo du spectacle</h1>
-<p>Les essais déjà commentés, du mieux au moins bien. Les compilations longues sont tout en bas (pas de compils pour l'instant). Mis à jour le 04/12/2026 17:20.</p>
+<p>Les essais déjà commentés, du mieux au moins bien. Les compilations longues sont tout en bas (pas de compils pour l'instant). Mis à jour le 04/12/2026 17:23.</p>
 <p>Pour changer l'ordre : appuyer sur ⠿ et glisser. Les avis s'enregistrent tout seuls et sont partagés avec la page « À répondre ».</p></header>
 <div class="barre"><a class="lien" href="a-repondre.html" data-ids="SCENE1_sequence,V17_video18_complete,V16N_masses_4cases_v4,V16N_fumee_4cases_v4,V16N_test5s_compare4_v4,V16N_hybride_chevelure_v4,V16N_resynthese_chevelure_v4,V16N_chevelure_4cases_v4,V16T_original_vs_v3,V16T_texture_avant_apres_v3,V16T_resynthese_200s_v3,V16T_avant_apres_fluide_v2,V16T_hybride_200s_v2,V16T_compare4_200s_v2,V16T_resynthese_200s_v2,V16T_compare4_200s_v1,V16T_hybride_200s_v1,V16T_resynthese_200s_v1,V15Q_fenetre_fumee_haut_v1,V15Q_desint_orbite_v4,V15R_traces_geste_v3,V15R_aspiree_chapeau_v2,V15R_deux_nuees_echange_v2,V15Q_e3_orbite_v4,V15R_braises_main_v4,V15Q_spectre_braises_v2,V15Q_croise_fenetre_spectre_v1,V15O_desint_cendre_rouge_v2,V15O_desint_encre_v4,V15F_B1_noire_v1,V15O_spectre_rouge_v2,V15O_desint_braises_v3,V15O_ombre_fumee_rouge_v2,V15F_E1_relie_v1,V15F_E5_fumee_filmee_v2,V15D_avant_apres_detourage_v1,V15D_E3_derriere_v2,V15O_couleurs_chaud_v1,V15O_couleurs_rbo_v1,V15D_cj_feu_nette_v1,V15F_B4_braises_calmes_v1,V15F_B2_fumee_filmee_v1,V15F_B3_hybride_v1,V15D_aura_nette_v1,V15E_lave_developpee_v2,V15O_echos_rouge_sombre_v2,V15O_spectre_fin_v1,V15E_encre_avale_feu_v2,V15P_ombre_nuee_noire_v1,V15O_ombre_fumee_propre_v1,V15P_chapeau_braises_jet_v5,V15E_feu_dans_lave_v1,V15F_E1_sim_v2,V15P_ombre_braises_v1,V15P_braises_orbite_main_v1,V15P_nuee_vers_vortex_v2,V15F_E5_sim_v1,V15Y_yanf_ouverture_det_v1,V15E_feu_dans_lave_rouge_v1,V15Y_yanf_deux_mondes_det_v1,V15Y_yanf_encre_sang_det_v1,V15Y_yanf_contour_braise_det_v1,V15F_B1_sim_v2,V15Y_yanf_origine_det_v1,V15E_encre_rouge_avale_feu_v1,V15Y_yanf_fumee_sol_det_v1,V15Y_yanf_braises_bords_det_v1,V15P_anneau_pulse_v2,V15P_nuee_ejectee_main_v2,V15Y_yanf_lave_v1,V15E_encre_rouge_epuree_v1,V15P_orbite_elargie_v4,V15Y_yanf_fumee_braises_v1,V15E_yan_rouge_sang_v3,V15E_yan_rouge_braise_v3,V15E_yan_rouge_rubis_v3,MIX_q4_10_lave_feu_effets_seuls,MIX_q4_11_avale_effets_seuls,MIX_q4_13_fin_effets_seuls,MIX_q4_14_derive_effets_seuls,MIX_q4_16_synth_effets_seuls,MIX_jet_feu_v9b_clair_effets_seuls,MIX_incandescente_lave_v9_effets_seuls,MIX_encre_de_lave_v4_effets_seuls,MIX_fin_lave_v1_effets_seuls,V14M_aura_rouges_v36_effets_seuls,MIX_v6_yan_effets_seuls,MIX_v6_lave_effets_seuls,MIX_v6_cj_effets_seuls,MIX_coul_yan_toxique_effets_seuls,MIX_coul_yan_magenta_effets_seuls,MIX_coul_aura_cyan_elec_effets_seuls,MIX_coul_aura_vert_acide_effets_seuls,MIX_coul_lave_vert_acide_effets_seuls,MIX_coul_lave_synthwave_effets_seuls,MIX_encre_de_lave_v3_effets_seuls,MIX_feu_derriere_encre_v7_effets_seuls,MIX_incandescente_mangee_encre_v7_effets_seuls,MIX_yan_de_feu_v1_effets_seuls,MIX_contrejour_yan_feu_v2_effets_seuls,V14K3_cote_a_cote,V14K1_cote_a_cote,V14K3_effets_seuls,V14K1_effets_seuls,V14A3_cote_a_cote,V14A3_effets_seuls,V14A2_cote_a_cote,V14A2_effets_seuls,V14A_cote_a_cote,V14A_effets_seuls,H04_ombre_fumee_3d,H03_nappe_fumee_3d,G19_lasers_dans_la_fumee,G11_cape_de_fumee,E4_aura_ombre_geante">À répondre</a><button id="ba">Envoyer mes avis</button><button id="bt">Afficher les textes</button><button id="bp">Partager cet ordre</button><button id="br">Ordre d'origine</button><span id="msg"></span></div>
-<div id="onglets"></div><div id="reste"></div>
+<div id="sujet"></div><div id="onglets"></div><div id="reste"></div>
 <div id="liste">
-<figure data-id="MIX_q4_09_yanf_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="MIX_q4_09_yanf_effets_seuls" data-n="116"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/MIX_q4_09_yanf_effets_seuls.mp4" poster="v/MIX_q4_09_yanf_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 116 · Quiz 9. Yan = fenêtre sur le feu</b><span class="sec">Feu + encre (27/11)</span></figcaption></figure>
-<figure data-id="G21_ombre_se_desintegre"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="G21_ombre_se_desintegre" data-n="117"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/G21_ombre_se_desintegre.mp4" poster="v/G21_ombre_se_desintegre.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 117 · L&#x27;ombre se désintègre</b><br>Idée : l&#x27;artiste se cache, son ombre filmée reste à l&#x27;écran et part en fumée.<span class="sec">Version 2 : carte graphique</span></figcaption></figure>
-<figure data-id="E5_fumee_monte_etincelles"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="E5_fumee_monte_etincelles" data-n="118"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/E5_fumee_monte_etincelles.mp4" poster="v/E5_fumee_monte_etincelles.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 118 · Premier essai : fumée qui monte du sol</b><span class="sec">Version 1 : premiers essais</span></figcaption></figure>
-<figure data-id="E3_fumee_noire_envahit"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="E3_fumee_noire_envahit" data-n="119"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/E3_fumee_noire_envahit.mp4" poster="v/E3_fumee_noire_envahit.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 119 · Premier essai : fumée noire qui envahit</b><span class="sec">Version 1 : premiers essais</span></figcaption></figure>
-<figure data-id="E1_fumee_des_LED"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="E1_fumee_des_LED" data-n="120"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/E1_fumee_des_LED.mp4" poster="v/E1_fumee_des_LED.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 120 · Premier essai : fumée depuis les LED</b><span class="sec">Version 1 : premiers essais</span></figcaption></figure>
-<figure data-id="B_fumee_rouge_braises"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="B_fumee_rouge_braises" data-n="121"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/B_fumee_rouge_braises.mp4" poster="v/B_fumee_rouge_braises.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 121 · Premier essai : fumée rouge et braises</b><span class="sec">Version 1 : premiers essais</span></figcaption></figure>
-<figure data-id="G22_spectre_blanc"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="G22_spectre_blanc" data-n="122"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/G22_spectre_blanc.mp4" poster="v/G22_spectre_blanc.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 122 · Spectre blanc</b><br>Fumée blanche lumineuse depuis la silhouette, écran éteint.<span class="sec">Version 2 : carte graphique</span></figcaption></figure>
-<figure data-id="G14b_grain_implosion_explosion"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="G14b_grain_implosion_explosion" data-n="123"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/G14b_grain_implosion_explosion.mp4" poster="v/G14b_grain_implosion_explosion.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 123 · Particules : grain, implosion, explosion</b><br>Le grain coule comme une nuée, s&#x27;enroule en boule dans la main, puis explose en essaim.<span class="sec">Version 2 : carte graphique</span></figcaption></figure>
-<figure data-id="A_ombre_fumee"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="A_ombre_fumee" data-n="124"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/A_ombre_fumee.mp4" poster="v/A_ombre_fumee.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 124 · Premier essai : ombre → fumée</b><span class="sec">Version 1 : premiers essais</span></figcaption></figure>
-<figure data-id="MIX_q4_08_rouge_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="MIX_q4_08_rouge_effets_seuls" data-n="125"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/MIX_q4_08_rouge_effets_seuls.mp4" poster="v/MIX_q4_08_rouge_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 125 · Quiz 8. L&#x27;encre rouge sang</b><span class="sec">Feu + encre (27/11)</span></figcaption></figure>
-<figure data-id="MIX_q4_15_toxique_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="MIX_q4_15_toxique_effets_seuls" data-n="126"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/MIX_q4_15_toxique_effets_seuls.mp4" poster="v/MIX_q4_15_toxique_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 126 · Quiz 15. Couleur toxique (vert)</b><span class="sec">Feu + encre (27/11)</span></figcaption></figure>
-<figure data-id="MIX_scene1min_v5_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="MIX_scene1min_v5_effets_seuls" data-n="127"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/MIX_scene1min_v5_effets_seuls.mp4" poster="v/MIX_scene1min_v5_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 127 · Scène v5 (avant)</b><br>Pour comparer avec la v6.<span class="sec">Feu + encre (27/11)</span></figcaption></figure>
-<figure data-id="MIX_q4_06_feu_encre_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="MIX_q4_06_feu_encre_effets_seuls" data-n="128"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/MIX_q4_06_feu_encre_effets_seuls.mp4" poster="v/MIX_q4_06_feu_encre_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 128 · Quiz 6. Flammes + encre de lave</b><span class="sec">Feu + encre (27/11)</span></figcaption></figure>
-<figure data-id="G23_ombre_couleurs"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="G23_ombre_couleurs" data-n="129"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/G23_ombre_couleurs.mp4" poster="v/G23_ombre_couleurs.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 129 · L&#x27;Ombre et les Couleurs</b><br>Deux encres de couleur qui sortent de chaque côté de la silhouette.<span class="sec">Version 2 : carte graphique</span></figcaption></figure>
-<figure data-id="G15_echos_fantomes"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="G15_echos_fantomes" data-n="130"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/G15_echos_fantomes.mp4" poster="v/G15_echos_fantomes.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 130 · Échos fantômes</b><br>Les positions passées de l&#x27;ombre restent en gris et s&#x27;effacent.<span class="sec">Version 2 : carte graphique</span></figcaption></figure>
-<figure data-id="G01_ombre_fumee_volume"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="G01_ombre_fumee_volume" data-n="131"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/G01_ombre_fumee_volume.mp4" poster="v/G01_ombre_fumee_volume.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 131 · Ombre qui se transforme en fumée noire</b><br>Sur la vraie silhouette (vidéo source). La fumée sort du contour et suit les mouvements ; rien n&#x27;est projeté sur l&#x27;ombre elle-même.<span class="sec">Version 2 : carte graphique</span></figcaption></figure>
-<figure data-id="MIX_q4_04_pan_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="MIX_q4_04_pan_effets_seuls" data-n="132"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/MIX_q4_04_pan_effets_seuls.mp4" poster="v/MIX_q4_04_pan_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 132 · Quiz 4. Les panaches d&#x27;encre qui montent</b><span class="sec">Feu + encre (27/11)</span></figcaption></figure>
-<figure data-id="MIX_q4_05_lave1_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="MIX_q4_05_lave1_effets_seuls" data-n="133"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/MIX_q4_05_lave1_effets_seuls.mp4" poster="v/MIX_q4_05_lave1_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 133 · Quiz 5. Les lignes de lave sur noir</b><span class="sec">Feu + encre (27/11)</span></figcaption></figure>
-<figure data-id="G14_grain_implosion_explosion"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="G14_grain_implosion_explosion" data-n="134"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/G14_grain_implosion_explosion.mp4" poster="v/G14_grain_implosion_explosion.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 134 · Particules : implosion / explosion (essai 1)</b><br>Motifs trop géométriques, remplacé par l&#x27;essai 2.<span class="sec">Version 2 : carte graphique</span></figcaption></figure>
-<figure data-id="C_anneau_fumee"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="C_anneau_fumee" data-n="135"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/C_anneau_fumee.mp4" poster="v/C_anneau_fumee.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 135 · Premier essai : anneau de fumée</b><span class="sec">Version 1 : premiers essais</span></figcaption></figure>
-<figure data-id="MIX_q4_03_cj_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="MIX_q4_03_cj_effets_seuls" data-n="136"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/MIX_q4_03_cj_effets_seuls.mp4" poster="v/MIX_q4_03_cj_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 136 · Quiz 3. Yan en contre-jour dans l&#x27;anneau de feu</b><span class="sec">Feu + encre (27/11)</span></figcaption></figure>
-<figure data-id="MIX_q4_12_aura_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="MIX_q4_12_aura_effets_seuls" data-n="137"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/MIX_q4_12_aura_effets_seuls.mp4" poster="v/MIX_q4_12_aura_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 137 · Quiz 12. L&#x27;aura (Yan dans la brume)</b><span class="sec">Feu + encre (27/11)</span></figcaption></figure>
-<figure data-id="V14M_jet_sansbord_a6_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="V14M_jet_sansbord_a6_effets_seuls" data-n="138"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V14M_jet_sansbord_a6_effets_seuls.mp4" poster="v/V14M_jet_sansbord_a6_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 138 · V14M jet sansbord a6 effets seuls</b><span class="sec">Feu + encre (27/11)</span></figcaption></figure>
-<figure data-id="G18_gouttes_encre"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="G18_gouttes_encre" data-n="139"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/G18_gouttes_encre.mp4" poster="v/G18_gouttes_encre.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 139 · Gouttes d&#x27;encre</b><br>Encre qui tombe et s&#x27;ouvre en champignons.<span class="sec">Version 2 : carte graphique</span></figcaption></figure>
-<figure data-id="MIX_q4_01_jet_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="MIX_q4_01_jet_effets_seuls" data-n="140"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/MIX_q4_01_jet_effets_seuls.mp4" poster="v/MIX_q4_01_jet_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 140 · Quiz 1. Ouverture : le jet en vraies flammes</b><span class="sec">Feu + encre (27/11)</span></figcaption></figure>
-<figure data-id="MIX_q4_02_libre_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="MIX_q4_02_libre_effets_seuls" data-n="141"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/MIX_q4_02_libre_effets_seuls.mp4" poster="v/MIX_q4_02_libre_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 141 · Quiz 2. L&#x27;encre noire qui envahit le feu</b><span class="sec">Feu + encre (27/11)</span></figcaption></figure>
-<figure data-id="MIX_q4_07_lave2_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="MIX_q4_07_lave2_effets_seuls" data-n="142"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/MIX_q4_07_lave2_effets_seuls.mp4" poster="v/MIX_q4_07_lave2_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 142 · Quiz 7. La lave qui ondule sur noir</b><span class="sec">Feu + encre (27/11)</span></figcaption></figure>
-<figure data-id="H02_fumee_3d_blender"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="H02_fumee_3d_blender" data-n="143"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/H02_fumee_3d_blender.mp4" poster="v/H02_fumee_3d_blender.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 143 · Fumée en vraie 3D (simulation + rendu réaliste)</b><br>Nouvelle méthode pour se rapprocher de la qualité des exemples IA : simulation de fumée en volume et rendu photoréaliste, toujours gratuit et calculé sur le PC.<span class="sec">Version qualité (nouveaux essais)</span></figcaption></figure>
-<figure data-id="G12_fumee_noire_envahit_v2"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="G12_fumee_noire_envahit_v2" data-n="144"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/G12_fumee_noire_envahit_v2.mp4" poster="v/G12_fumee_noire_envahit_v2.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 144 · Fumée noire qui envahit (essai 2)</b><br>Plus détaillée, bords éclairés par le feu, braises.<span class="sec">Version 2 : carte graphique</span></figcaption></figure>
-<figure data-id="G10_silhouette_en_feu"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="G10_silhouette_en_feu" data-n="145"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/G10_silhouette_en_feu.mp4" poster="v/G10_silhouette_en_feu.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 145 · La silhouette prend feu</b><br>Feu et fumée depuis le contour de la vraie silhouette.<span class="sec">Version 2 : carte graphique</span></figcaption></figure>
-<figure data-id="G16_lasers_des_LED"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="G16_lasers_des_LED" data-n="146"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/G16_lasers_des_LED.mp4" poster="v/G16_lasers_des_LED.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 146 · Lasers depuis les LED</b><br>Faisceaux rouges qui partent des mains et balaient.<span class="sec">Version 2 : carte graphique</span></figcaption></figure>
-<figure data-id="D_particules"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="D_particules" data-n="147"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/D_particules.mp4" poster="v/D_particules.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 147 · Premier essai : particules</b><span class="sec">Version 1 : premiers essais</span></figcaption></figure>
-<figure data-id="G13_fumee_orange_fond_jaune"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="G13_fumee_orange_fond_jaune" data-n="148"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/G13_fumee_orange_fond_jaune.mp4" poster="v/G13_fumee_orange_fond_jaune.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 148 · Fumée orange sur fond jaune</b><br>Le look de la séquence LED : volutes orange devant un fond clair, flammes basses.<span class="sec">Version 2 : carte graphique</span></figcaption></figure>
-<figure data-id="MIX_scene1min_v10_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="MIX_scene1min_v10_effets_seuls" data-n="149"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/MIX_scene1min_v10_effets_seuls.mp4" poster="v/MIX_scene1min_v10_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 149 · Scène feu + encre v10 (56 s) — la plus récente</b><br>Finitions de la v9 : jet lumineux dès la 1re image, raccords plus fluides, plus de ligne parasite.<span class="sec">Feu + encre (27/11)</span></figcaption></figure>
-<figure data-id="MIX_scene1min_v9_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="MIX_scene1min_v9_effets_seuls" data-n="150"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/MIX_scene1min_v9_effets_seuls.mp4" poster="v/MIX_scene1min_v9_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 150 · Scène feu + encre v9 (60 s)</b><br>Jet d&#x27;ouverture en vraies flammes, encre à liseré de lave à 41 s au lieu de la masse noire.<span class="sec">Feu + encre (27/11)</span></figcaption></figure>
-<figure data-id="MIX_scene1min_v8_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="MIX_scene1min_v8_effets_seuls" data-n="151"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/MIX_scene1min_v8_effets_seuls.mp4" poster="v/MIX_scene1min_v8_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 151 · Scène feu + encre v8 (58 s)</b><br>v7 corrigée : lave plus chaude, Yan espacés, plus de brun ni d&#x27;orange plat, entrée plus rapide dans le feu.<span class="sec">Feu + encre (27/11)</span></figcaption></figure>
-<figure data-id="MIX_coul_scene1min_v8_derive_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="MIX_coul_scene1min_v8_derive_effets_seuls" data-n="152"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/MIX_coul_scene1min_v8_derive_effets_seuls.mp4" poster="v/MIX_coul_scene1min_v8_derive_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 152 · Scène v8 — couleurs qui dérivent (feu, rose, bleu, vert, retour au feu)</b><span class="sec">Feu + encre (27/11)</span></figcaption></figure>
-<figure data-id="MIX_coul_scene1min_v8_toxique_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="MIX_coul_scene1min_v8_toxique_effets_seuls" data-n="153"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/MIX_coul_scene1min_v8_toxique_effets_seuls.mp4" poster="v/MIX_coul_scene1min_v8_toxique_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 153 · Scène v8 — toxique (vert-cyan)</b><span class="sec">Feu + encre (27/11)</span></figcaption></figure>
-<figure data-id="MIX_coul_scene1min_v8_synthwave_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="MIX_coul_scene1min_v8_synthwave_effets_seuls" data-n="154"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/MIX_coul_scene1min_v8_synthwave_effets_seuls.mp4" poster="v/MIX_coul_scene1min_v8_synthwave_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 154 · Scène v8 — synthwave (violet-rose)</b><span class="sec">Feu + encre (27/11)</span></figcaption></figure>
-<figure data-id="MIX_scene1min_v7_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="MIX_scene1min_v7_effets_seuls" data-n="155"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/MIX_scene1min_v7_effets_seuls.mp4" poster="v/MIX_scene1min_v7_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 155 · Scène feu + encre v7 (61 s)</b><br>Nouveaux rendus : contre-jour plein cadre, encre de lave qui avale le feu, aura v36, fin contre-jour + lave.<span class="sec">Feu + encre (27/11)</span></figcaption></figure>
-<figure data-id="MIX_scene1min_v6_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="MIX_scene1min_v6_effets_seuls" data-n="156"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/MIX_scene1min_v6_effets_seuls.mp4" poster="v/MIX_scene1min_v6_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 156 · Scène feu + encre v6 (53 s)</b><br>Jet dès le début, contre-jour, encre de lave, Yan fenêtre sur le feu, aura.<span class="sec">Feu + encre (27/11)</span></figcaption></figure>
-<figure data-id="MIX_couleurs_demo_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="MIX_couleurs_demo_effets_seuls" data-n="157"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/MIX_couleurs_demo_effets_seuls.mp4" poster="v/MIX_couleurs_demo_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 157 · Couleurs flashy (démo 26 s)</b><br>Lave vert/synthwave, Yan toxique/magenta, aura cyan/vert.<span class="sec">Feu + encre (27/11)</span></figcaption></figure>
-<figure data-id="V14_complet_cote_a_cote"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="V14_complet_cote_a_cote" data-n="158"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V14_complet_cote_a_cote.mp4" poster="v/V14_complet_cote_a_cote.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 158 · Vidéo 14 complète (0 à 43,76 s) : à côté de l&#x27;original</b><br>Toute la vidéo 14 refaite en brouillon : début (essai B2) puis fin (essai C), collés à 20 s. À gauche notre essai, à droite l&#x27;original.<span class="sec">Version qualité (nouveaux essais)</span></figcaption></figure>
-<figure data-id="V14_complet_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="V14_complet_effets_seuls" data-n="159"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V14_complet_effets_seuls.mp4" poster="v/V14_complet_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 159 · Vidéo 14 complète (0 à 43,76 s) : effets seuls</b><br>Toute la vidéo 14 refaite en brouillon, effets seuls, sans l&#x27;original.<span class="sec">Version qualité (nouveaux essais)</span></figcaption></figure>
-<figure data-id="V14C_cote_a_cote"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="V14C_cote_a_cote" data-n="160"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V14C_cote_a_cote.mp4" poster="v/V14C_cote_a_cote.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 160 · Vidéo 14, de 20 à 43,76 s (brouillon) : à côté de l&#x27;original</b><br>Toute la fin de la vidéo : la fumée noire qui arrive, le noir avec les étincelles, la coupe à 27,76 s, le fond clair avec les ombres en arc, la masse sombre, les étincelles rapides et la grosse fumée orange à droite. À gauche notre essai, à droite l&#x27;original.<span class="sec">Version qualité (nouveaux essais)</span></figcaption></figure>
-<figure data-id="V14C_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="V14C_effets_seuls" data-n="161"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V14C_effets_seuls.mp4" poster="v/V14C_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 161 · Vidéo 14, de 20 à 43,76 s (brouillon) : effets seuls</b><br>La fin de la vidéo 14 sans l&#x27;original. Les ombres en arc sont faites avec une forme de personnage approchée, pas avec la vraie silhouette.<span class="sec">Version qualité (nouveaux essais)</span></figcaption></figure>
-<figure data-id="V14B2_cote_a_cote"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="V14B2_cote_a_cote" data-n="162"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V14B2_cote_a_cote.mp4" poster="v/V14B2_cote_a_cote.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 162 · Vidéo 14, segment continu 0-20 s v2 : original | notre version</b><br>Vidéo 14, 0-20 s v2 : même simulation 2D, look corrigé. La fumée absorbe et teinte en rouge sombre translucide au lieu d&#x27;éclaircir, fond mesuré sur l&#x27;original (sombre puis jaune-blanc), flammes au sol jaune-blanc avec lueur, fumée sombre finale plus turbulente. À gauche l&#x27;original, à droite notre version (points rouges = LED, seulement sur les passages sombres où le suivi est fiable).<span class="sec">Version qualité (nouveaux essais)</span></figcaption></figure>
-<figure data-id="V14B2_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="V14B2_effets_seuls" data-n="163"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V14B2_effets_seuls.mp4" poster="v/V14B2_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 163 · Vidéo 14, segment continu 0-20 s v2 : effets seuls</b><br>Vidéo 14, 0-20 s v2 : fond projeté + fumée rouge sombre translucide + flammes + étincelles, sans l&#x27;original ni Yan.<span class="sec">Version qualité (nouveaux essais)</span></figcaption></figure>
-<figure data-id="V14B_cote_a_cote"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="V14B_cote_a_cote" data-n="164"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V14B_cote_a_cote.mp4" poster="v/V14B_cote_a_cote.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 164 · Vidéo 14, segment continu 0-20 s : original | notre version</b><br>Vidéo 14, 0-20 s d&#x27;un seul tenant (brouillon) : fond qui s&#x27;allume (rouge, orange, jaune-blanc), fumée orange depuis la main puis colonne au sol, flammes, étincelles, fumée sombre qui entre par la droite vers 19 s. À gauche l&#x27;original, à droite notre version (les points rouges = LED suivies, pour comparer).<span class="sec">Version qualité (nouveaux essais)</span></figcaption></figure>
-<figure data-id="V14B_effets_seuls"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="V14B_effets_seuls" data-n="165"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/V14B_effets_seuls.mp4" poster="v/V14B_effets_seuls.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 165 · Vidéo 14, segment continu 0-20 s : effets seuls</b><br>Vidéo 14, 0-20 s d&#x27;un seul tenant (brouillon) : fond projeté + fumée + flammes + étincelles, sans l&#x27;original et sans la silhouette de Yan (qui sera réelle devant).<span class="sec">Version qualité (nouveaux essais)</span></figcaption></figure>
-<figure data-id="best_of_pour_Yan"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="best_of_pour_Yan" data-n="166"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/best_of_pour_Yan.mp4" poster="v/best_of_pour_Yan.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 166 · Best of : 10 effets</b><br>Silhouette en feu, ombre → fumée, cape, particules, fumée orange, lasers, encre, spectre, couleurs, fumée 3D.<span class="sec">À voir en premier</span></figcaption></figure>
-<figure data-id="mini_scene_enchainee"><div class="poignee" aria-label="Déplacer">⠿</div>
+<figure data-id="mini_scene_enchainee" data-n="167"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/mini_scene_enchainee.mp4" poster="v/mini_scene_enchainee.jpg" controls loop muted playsinline preload="none"></video>
 <textarea class="avis" rows="2" placeholder="Ce qui me va ou pas…"></textarea>
 <figcaption><b>N° 167 · Mini scène enchaînée</b><br>Même passage filmé : fumée noire, feu, spectre blanc, couleurs, en fondus (chaque morceau repart du même instant de la prise).<span class="sec">À voir en premier</span></figcaption></figure>
@@ -311,5 +319,34 @@ document.getElementById('br').onclick = () => { localStorage.removeItem(K); loca
     a.textContent = PREM[0] + ' →'; O.prepend(a); }
   const m = localStorage.getItem('onglet-' + K);
   choisir(secs.includes(m) || m === '*' ? m : (secs.find(s => PREM.includes(s)) || '*'));
+})();
+
+(function () {
+  const SU = {"id": "lasers-multiples", "nom": "Lasers multiples (54 s → 1 min 30)"}, KC = 'coches-' + SU.id, C = JSON.parse(localStorage.getItem(KC) || '{}'), Z = document.getElementById('sujet');
+  const n = () => Object.keys(C).length;
+  Z.innerHTML = '<span>Sujet en cours : <b>' + SU.nom + '</b> · <span id="nc"></span></span><button id="bq">Voir seulement les cochés</button><button id="be">Envoyer mes coches</button>';
+  const maj = () => document.getElementById('nc').textContent = n() + ' cochés';
+  [...L.children].forEach(f => {
+    const d = document.createElement('div'); d.className = 'num'; d.textContent = 'N° ' + f.dataset.n; f.appendChild(d);
+    const b = document.createElement('button'); b.className = 'coche'; b.innerHTML = '<span class="bx">✓</span><span>Je le garde pour : ' + SU.nom + '</span>';
+    f.insertBefore(b, f.querySelector('.avis')); f.classList.toggle('coche-on', !!C[f.dataset.id]);
+  });
+  L.addEventListener('click', e => {
+    const b = e.target.closest('.coche'); if (!b) return;
+    const f = b.closest('figure'), id = f.dataset.id;
+    if (C[id]) delete C[id]; else C[id] = 1;
+    localStorage.setItem(KC, JSON.stringify(C)); f.classList.toggle('coche-on', !!C[id]); maj();
+  });
+  document.getElementById('bq').onclick = e => { const on = document.body.classList.toggle('que-coches'); e.target.classList.toggle('on', on); };
+  document.getElementById('be').onclick = async () => {
+    const l = Object.keys(C).map(i => '- ' + (TITRES[i] || i) + ' [' + i + ']' + ((A[i] || '').trim() ? ' : ' + A[i].trim() : ''));
+    if (!l.length) return msg('Rien de coché');
+    const t = 'Coches pour « ' + SU.nom + ' » (' + l.length + '')
+' + l.join('
+');
+    if (navigator.share) { try { await navigator.share({title: 'Coches essais', text: t}); } catch (e) {} }
+    else { await navigator.clipboard.writeText(t); msg('Coches copiées'); }
+  };
+  maj();
 })();
 </script></body></html>

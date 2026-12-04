@@ -24,9 +24,17 @@ figure.passe .passer{background:#555;color:#fff} figure.fait{opacity:.45} #reste
 #onglets button{flex:none;background:#26262b;color:#ddd;border:1px solid #3a3a40;border-radius:16px;padding:7px 12px;font-size:14px}
 #onglets button.on{background:#e0a040;color:#111;font-weight:700}
 footer{color:#777;font-size:13px;text-align:center;padding:30px}
+
+.num{position:absolute;top:6px;left:6px;z-index:3;background:#000b;color:#fff;font-weight:700;font-size:15px;border-radius:12px;padding:4px 10px;pointer-events:none}
+.coche{display:flex;align-items:center;gap:8px;width:calc(100% - 12px);margin:6px;background:#202024;color:#ccc;border:1px solid #3a3a40;border-radius:8px;padding:9px 10px;font-size:14px;text-align:left}
+.coche .bx{flex:none;width:22px;height:22px;border:2px solid #888;border-radius:5px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#111}
+figure.coche-on{box-shadow:0 0 0 3px #4fc36b} figure.coche-on .coche{background:#1d3324;color:#fff;border-color:#4fc36b} figure.coche-on .coche .bx{background:#4fc36b;border-color:#4fc36b}
+#sujet{max-width:1300px;margin:auto;padding:4px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:#4fc36b}
+#sujet button{background:#1d3324;color:#fff;border:1px solid #4fc36b;border-radius:16px;padding:6px 11px;font-size:13px} #sujet button.on{background:#4fc36b;color:#111;font-weight:700}
+body.que-coches figure:not(.coche-on){display:none!important}
 </style></head><body><header>__ENTETE__</header>
 <div class="barre">__LIEN__<button id="ba">Envoyer mes avis</button><button id="bt">Afficher les textes</button><button id="bp">Partager cet ordre</button><button id="br">Ordre d'origine</button><span id="msg"></span></div>
-<div id="onglets"></div><div id="reste"></div>
+<div id="sujet"></div><div id="onglets"></div><div id="reste"></div>
 <div id="liste">
 __CARTES__
 </div><footer>Essais faits avec Claude</footer>
@@ -102,5 +110,34 @@ document.getElementById('br').onclick = () => { localStorage.removeItem(K); loca
     a.textContent = PREM[0] + ' →'; O.prepend(a); }
   const m = localStorage.getItem('onglet-' + K);
   choisir(secs.includes(m) || m === '*' ? m : (secs.find(s => PREM.includes(s)) || '*'));
+})();
+
+(function () {
+  const SU = __SUJET__, KC = 'coches-' + SU.id, C = JSON.parse(localStorage.getItem(KC) || '{}'), Z = document.getElementById('sujet');
+  const n = () => Object.keys(C).length;
+  Z.innerHTML = '<span>Sujet en cours : <b>' + SU.nom + '</b> · <span id="nc"></span></span><button id="bq">Voir seulement les cochés</button><button id="be">Envoyer mes coches</button>';
+  const maj = () => document.getElementById('nc').textContent = n() + ' cochés';
+  [...L.children].forEach(f => {
+    const d = document.createElement('div'); d.className = 'num'; d.textContent = 'N° ' + f.dataset.n; f.appendChild(d);
+    const b = document.createElement('button'); b.className = 'coche'; b.innerHTML = '<span class="bx">✓</span><span>Je le garde pour : ' + SU.nom + '</span>';
+    f.insertBefore(b, f.querySelector('.avis')); f.classList.toggle('coche-on', !!C[f.dataset.id]);
+  });
+  L.addEventListener('click', e => {
+    const b = e.target.closest('.coche'); if (!b) return;
+    const f = b.closest('figure'), id = f.dataset.id;
+    if (C[id]) delete C[id]; else C[id] = 1;
+    localStorage.setItem(KC, JSON.stringify(C)); f.classList.toggle('coche-on', !!C[id]); maj();
+  });
+  document.getElementById('bq').onclick = e => { const on = document.body.classList.toggle('que-coches'); e.target.classList.toggle('on', on); };
+  document.getElementById('be').onclick = async () => {
+    const l = Object.keys(C).map(i => '- ' + (TITRES[i] || i) + ' [' + i + ']' + ((A[i] || '').trim() ? ' : ' + A[i].trim() : ''));
+    if (!l.length) return msg('Rien de coché');
+    const t = 'Coches pour « ' + SU.nom + ' » (' + l.length + '')
+' + l.join('
+');
+    if (navigator.share) { try { await navigator.share({title: 'Coches essais', text: t}); } catch (e) {} }
+    else { await navigator.clipboard.writeText(t); msg('Coches copiées'); }
+  };
+  maj();
 })();
 </script></body></html>
