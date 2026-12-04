@@ -5,6 +5,8 @@ import os, sys, glob, json, subprocess, html, datetime
 S = os.path.dirname(os.path.abspath(__file__)); V = os.path.join(S, 'v'); os.makedirs(V, exist_ok=True)
 T = os.path.join(S, '..', '..', 'tests_code')
 DESC = json.load(open(os.path.join(S, 'descriptions.json'), encoding='utf-8'))
+# numéro fixe par essai (Noé s'en sert pour dire lequel il veut) : jamais renuméroter, les nouveaux prennent le suivant
+NUM_F = os.path.join(S, 'numeros.json'); NUM = json.load(open(NUM_F, encoding='utf-8')) if os.path.exists(NUM_F) else {}
 
 # ordre d'affichage : sections → motifs de fichiers
 # Sélection feu + encre (27/11) : en haut, dans cet ordre ; les autres V14M_/MIX_ restent hors ligne
@@ -74,6 +76,8 @@ def page():
             nom = web(f)
             d = DESC.get(nom, {})
             t, txt = d.get('titre', nom.replace('_', ' ')), d.get('texte', '')
+            if nom not in NUM: NUM[nom] = max(NUM.values(), default=0) + 1
+            t = f'N° {NUM[nom]} · {t}'
             titres[nom] = t
             cartes.append((cle(nom, os.path.getmtime(f), 1e12 - SELF.index(f) if f in SELF else os.path.getmtime(f)), f'''<figure data-id="{nom}"><div class="poignee" aria-label="Déplacer">⠿</div>
 <video src="v/{nom}.mp4" poster="v/{nom}.jpg" controls loop muted playsinline preload="none"></video>
@@ -84,6 +88,7 @@ def page():
         i = c.split('"')[1]
         if i in vus_id: continue
         vus_id.add(i); (a_repondre if k[0] in (-1, 1) else commentes).append(c)
+    json.dump(NUM, open(NUM_F, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     maj = datetime.datetime.now().strftime('%d/%m/%Y %H:%M')
     tpl = open(os.path.join(S, 'gabarit.html'), encoding='utf-8').read()
     def ecrire(fich, titre, entete, liste, lien, cle_ordre, mode):
