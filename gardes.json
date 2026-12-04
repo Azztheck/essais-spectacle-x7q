@@ -1,4 +1,14 @@
 [
- {"id": "V15Q_fenetre_fumee_haut_v1", "pour": "Vidéo lasers (en cours) : à placer, moment pas encore choisi"},
- {"id": "V15O_desint_cendre_rouge_v2", "pour": "Une fin ou une transition"}
+ {
+  "id": "V15Q_fenetre_fumee_haut_v1",
+  "pour": "Vidéo lasers (en cours) : à placer, moment pas encore choisi"
+ },
+ {
+  "id": "V15O_desint_cendre_rouge_v2",
+  "pour": "Une fin ou une transition"
+ },
+ {
+  "id": "V15Q_desint_orbite_v4",
+  "pour": "Une transition"
+ }
 ]
