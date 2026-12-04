@@ -32,7 +32,7 @@ figure.coche-on{box-shadow:0 0 0 3px #4fc36b} figure.coche-on .coche{background:
 #sujet{max-width:1300px;margin:auto;padding:4px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:#4fc36b}
 #sujet button{background:#1d3324;color:#fff;border:1px solid #4fc36b;border-radius:16px;padding:6px 11px;font-size:13px} #sujet button.on{background:#4fc36b;color:#111;font-weight:700}
 .pour{margin:6px;padding:8px 10px;border-radius:8px;background:#2a2213;color:#f0c060;font-size:14px;font-weight:600}
-body.que-coches figure:not(.coche-on){display:none!important}
+body.que-coches figure:not(.coche-on){display:none!important} figure.cache{display:none!important}
 </style></head><body><header>__ENTETE__</header>
 <div class="barre">__LIEN__<button id="ba">Envoyer mes avis</button><button id="bt">Afficher les textes</button><button id="bp">Partager cet ordre</button><button id="br">Ordre d'origine</button><span id="msg"></span></div>
 <div id="sujet"></div><div id="onglets"></div><div id="reste"></div>
@@ -117,7 +117,21 @@ document.getElementById('br').onclick = () => { localStorage.removeItem(K); loca
   const SU = __SUJET__, KC = 'coches-' + SU.id, C = JSON.parse(localStorage.getItem(KC) || '{}'), Z = document.getElementById('sujet');
   const n = () => Object.keys(C).length;
   Z.innerHTML = '<span>Sujet en cours : <b>' + SU.nom + '</b> · <span id="nc"></span></span><button id="bq">Voir seulement les cochés</button><button id="be">Envoyer mes coches</button>';
-  const maj = () => document.getElementById('nc').textContent = n() + ' cochés';
+  const GA = __GARDES__, NOMS = JSON.parse(localStorage.getItem('sujets-noms') || '{}'); NOMS[SU.id] = SU.nom; localStorage.setItem('sujets-noms', JSON.stringify(NOMS));
+  const locaux = () => { const r = {}; Object.keys(localStorage).filter(k => k.startsWith('coches-')).forEach(k => { const s = k.slice(7);
+    Object.keys(JSON.parse(localStorage.getItem(k) || '{}')).forEach(i => (r[i] = r[i] || []).push(NOMS[s] || s)); }); return r; };
+  const rendre = () => {
+    const lo = locaux(), lg = document.getElementById('lg');
+    if (lg) lg.textContent = 'Gardés (' + new Set([...Object.keys(GA), ...Object.keys(lo)]).size + ')';
+    if (MODE !== 'gardes') return;
+    [...L.children].forEach(f => { const p = [GA[f.dataset.id], ...(lo[f.dataset.id] || [])].filter(Boolean);
+      f.classList.toggle('cache', !p.length); let d = f.querySelector('.pour');
+      if (!d) { d = document.createElement('div'); d.className = 'pour'; f.insertBefore(d, f.querySelector('.coche')); }
+      d.textContent = 'Pour : ' + p.join(' · '); });
+  };
+  const maj = () => { document.getElementById('nc').textContent = n() + ' cochés'; rendre(); };
+  addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+  addEventListener('storage', e => { if (e.key && e.key.startsWith('coches-')) location.reload(); });
   [...L.children].forEach(f => {
     const d = document.createElement('div'); d.className = 'num'; d.textContent = 'N° ' + f.dataset.n; f.appendChild(d);
     const b = document.createElement('button'); b.className = 'coche'; b.innerHTML = '<span class="bx">✓</span><span>Je le garde pour : ' + SU.nom + '</span>';

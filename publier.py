@@ -94,21 +94,23 @@ def page():
     def ecrire(fich, titre, entete, liste, lien, cle_ordre, mode):
         doc = tpl
         for a, b in (('__TITRE__', titre), ('__ENTETE__', entete), ('__CARTES__', '\n'.join(liste)), ('__LIEN__', lien), ('__CLE__', cle_ordre),
-                     ('__MODE__', mode), ('__TITRES__', json.dumps(titres, ensure_ascii=False)), ('__SUJET__', open(os.path.join(S, 'sujet.json'), encoding='utf-8').read().strip())):
+                     ('__MODE__', mode), ('__TITRES__', json.dumps(titres, ensure_ascii=False)), ('__SUJET__', open(os.path.join(S, 'sujet.json'), encoding='utf-8').read().strip()), ('__GARDES__', json.dumps(GM, ensure_ascii=False))):
             doc = doc.replace(a, b)
         open(os.path.join(S, fich), 'w', encoding='utf-8').write(doc)
     # page des essais gardés par Noé (gardes.json : id + à quoi il sert), dans l'ordre du fichier
+    # + en direct : tout essai coché dans le téléphone (localStorage coches-*) apparaît aussi, sans republier (JS du gabarit, MODE 'gardes')
     G = json.load(open(os.path.join(S, 'gardes.json'), encoding='utf-8'))
+    GM = {g['id']: g['pour'] for g in G}
     par_id = {c.split('"')[1]: c for c in commentes + a_repondre}
-    gardes = [par_id[g['id']].replace('<textarea', '<div class="pour">Pour : ' + html.escape(g['pour']) + '</div>\n<textarea', 1) for g in G if g['id'] in par_id]
-    LG = f' <a class="lien" href="gardes.html">Gardés ({len(gardes)})</a>'
+    gardes = [par_id[g['id']] for g in G if g['id'] in par_id] + [c for i, c in par_id.items() if i not in GM]
+    LG = ' <a class="lien" id="lg" href="gardes.html">Gardés</a>'
     ecrire('index.html', 'Essais vidéo du spectacle', f"""<h1>Essais vidéo du spectacle</h1>
 <p>Les essais déjà commentés, du mieux au moins bien. Les compilations longues sont tout en bas (pas de compils pour l'instant). Mis à jour le {maj}.</p>
 <p>Pour changer l'ordre : appuyer sur ⠿ et glisser. Les avis s'enregistrent tout seuls et sont partagés avec la page « À répondre ».</p>""",
            commentes, f'<a class="lien" href="a-repondre.html" data-ids="{",".join(c.split(chr(34))[1] for c in a_repondre)}">À répondre</a>' + LG, 'ordre-essais', 'tri')
     ecrire('gardes.html', 'Essais gardés', f"""<h1>Gardés</h1>
-<p>Les essais que tu as gardés, avec à quoi ils servent. Mis à jour le {maj}.</p>""",
-           gardes, '<a class="lien" href="./">← Essais commentés</a> <a class="lien" href="a-repondre.html">À répondre</a>', 'ordre-gardes', 'tri')
+<p>Les essais gardés, avec à quoi ils servent. Ce que tu coches sur les autres pages arrive ici tout de suite (sur ce téléphone). Décocher ici = l'enlever. Mis à jour le {maj}.</p>""",
+           gardes, '<a class="lien" href="./">← Essais commentés</a> <a class="lien" href="a-repondre.html">À répondre</a>', 'ordre-gardes', 'gardes')
     ecrire('a-repondre.html', 'Essais à commenter', f"""<h1>À répondre</h1>
 <p>Les essais pas encore commentés : les quiz et les nouveaux en premier. Écrire ce qui va ou pas, ou « Pas besoin » si ça ne vaut pas le coup. Ce qui est fait passe en bas, grisé. Mis à jour le {maj}.</p>
 <p>À la fin : « Envoyer mes avis » (envoie aussi les avis de l'autre page).</p>""",
