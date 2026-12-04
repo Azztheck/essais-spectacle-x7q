@@ -33,7 +33,7 @@ figure.coche-on{box-shadow:0 0 0 3px #4fc36b} figure.coche-on .coche{background:
 #sujet button{background:#1d3324;color:#fff;border:1px solid #4fc36b;border-radius:16px;padding:6px 11px;font-size:13px} #sujet button.on{background:#4fc36b;color:#111;font-weight:700}
 body.que-coches figure:not(.coche-on){display:none!important}
 </style></head><body><header><h1>À répondre</h1>
-<p>Les essais pas encore commentés : les quiz et les nouveaux en premier. Écrire ce qui va ou pas, ou « Pas besoin » si ça ne vaut pas le coup. Ce qui est fait passe en bas, grisé. Mis à jour le 04/12/2026 17:23.</p>
+<p>Les essais pas encore commentés : les quiz et les nouveaux en premier. Écrire ce qui va ou pas, ou « Pas besoin » si ça ne vaut pas le coup. Ce qui est fait passe en bas, grisé. Mis à jour le 04/12/2026 17:29.</p>
 <p>À la fin : « Envoyer mes avis » (envoie aussi les avis de l'autre page).</p></header>
 <div class="barre"><a class="lien" href="./">← Essais commentés</a><button id="ba">Envoyer mes avis</button><button id="bt">Afficher les textes</button><button id="bp">Partager cet ordre</button><button id="br">Ordre d'origine</button><span id="msg"></span></div>
 <div id="sujet"></div><div id="onglets"></div><div id="reste"></div>
@@ -593,7 +593,7 @@ document.getElementById('br').onclick = () => { localStorage.removeItem(K); loca
   document.getElementById('be').onclick = async () => {
     const l = Object.keys(C).map(i => '- ' + (TITRES[i] || i) + ' [' + i + ']' + ((A[i] || '').trim() ? ' : ' + A[i].trim() : ''));
     if (!l.length) return msg('Rien de coché');
-    const t = 'Coches pour « ' + SU.nom + ' » (' + l.length + '')
+    const t = 'Coches pour « ' + SU.nom + ' » (' + l.length + ')
 ' + l.join('
 ');
     if (navigator.share) { try { await navigator.share({title: 'Coches essais', text: t}); } catch (e) {} }
