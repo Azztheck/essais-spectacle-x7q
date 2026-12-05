@@ -35,8 +35,21 @@ for lv in sorted(glob.glob(os.path.join(ART_D, 'LIVRE_*.json'))):
         f = os.path.join(ART_D, 'rendus', e['fichier'] + '.mp4')
         if os.path.exists(f): ARTF.append(f); DESC.setdefault(e['fichier'], {'titre': e['titre'], 'texte': e.get('texte', '')})
 ARTF.sort(key=os.path.basename)
+# Round 2 (05/12 midi) : les 9 gardés par Noé, chacun suivi de ses dérivés (plages de N° de fichier)
+GARDES_ART = {2: (51, 55), 9: (56, 59), 10: (60, 63), 11: (64, 68), 14: (69, 73), 17: (74, 77), 20: (78, 82), 31: (83, 87), 37: (88, 91)}
+def _num(f): return int(os.path.basename(f)[:2])
+def _rang(f):
+    n = _num(f)
+    for g, (a, b) in GARDES_ART.items():
+        if n == g: return (g, 0)
+        if a <= n <= b: return (g, n)
+    return None
+ART2 = sorted([f for f in ARTF if _rang(f)], key=_rang)
+ARTF = [f for f in ARTF if f not in ART2] + ART2   # ART2 reste dans ARTF pour l'exemption du filtre
+ART1 = [f for f in ARTF if f not in ART2]
 SECTIONS = [
-    ("Feu d'artifice : UN seul artifice, 50 formes (05/12)", ARTF),
+    ("Artifices round 2 : tes 9 + leurs dérivés (05/12)", ART2),
+    ("Feu d'artifice : UN seul artifice, les autres formes (05/12)", ART1),
     ('Ombre → fumée : la scène enchaînée (03/12)', [os.path.join(T, '..', 'a_voir', 'SCENE1_sequence.mp4')]),
     ('Particules : où on en est (03/12)', [os.path.join(T, '..', 'a_voir', 'V17_video18_complete.mp4')]),
     ('Vague V15 (29/11)', LIVF),
@@ -70,7 +83,7 @@ def duree(nom):
     except ValueError: return 0
 
 
-ARTN = {os.path.splitext(os.path.basename(f))[0]: k for k, f in enumerate(ARTF)}
+ARTN = {os.path.splitext(os.path.basename(f))[0]: k for k, f in enumerate(ART2 + ART1)}
 
 
 def cle(nom, mt, date):
