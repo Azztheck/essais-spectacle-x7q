@@ -27,7 +27,16 @@ for th in FINIS:
         f = os.path.join(T, 'gpu', 'rendus', e['fichier'] + '.mp4')
         if os.path.exists(f) and e['fichier'] not in DESC_NON:
             LIVF.append(f); THEME[f] = NOMS_TH.get(th, th); DESC.setdefault(e['fichier'], {'titre': e['titre'], 'texte': e.get('texte', '')})
+# Artifices seuls (05/12) : 50 formes, une seule couleur, dans l'ordre des numéros, tout en haut
+ART_D = r'Z:/claude projects/video-oncle/4_final_couleurs/seuls'
+ARTF = []
+for lv in sorted(glob.glob(os.path.join(ART_D, 'LIVRE_*.json'))):
+    for e in json.load(open(lv, encoding='utf-8')):
+        f = os.path.join(ART_D, 'rendus', e['fichier'] + '.mp4')
+        if os.path.exists(f): ARTF.append(f); DESC.setdefault(e['fichier'], {'titre': e['titre'], 'texte': e.get('texte', '')})
+ARTF.sort(key=os.path.basename)
 SECTIONS = [
+    ("Feu d'artifice : UN seul artifice, 50 formes (05/12)", ARTF),
     ('Ombre → fumée : la scène enchaînée (03/12)', [os.path.join(T, '..', 'a_voir', 'SCENE1_sequence.mp4')]),
     ('Particules : où on en est (03/12)', [os.path.join(T, '..', 'a_voir', 'V17_video18_complete.mp4')]),
     ('Vague V15 (29/11)', LIVF),
@@ -61,8 +70,12 @@ def duree(nom):
     except ValueError: return 0
 
 
+ARTN = {os.path.splitext(os.path.basename(f))[0]: k for k, f in enumerate(ARTF)}
+
+
 def cle(nom, mt, date):
     """Ordre : nouveaux rendus (après AVIS_LE) tout en haut, puis essais avec avis de Noé (meilleur score en haut), puis courts sans avis (récent en haut), puis compils >= 14 s (non pour l'instant, 29/11)."""
+    if nom in ARTN: return (-2, ARTN[nom], 0)   # artifices seuls : en tête, ordre des numéros
     if nom in PRIO: return (0, -PRIO[nom], -date)
     if mt > AVIS_LE: return (-1, 0, -date)  # nouvel essai (après les avis) : tout en haut
     return (2 if duree(nom) >= 14 else 1, 0, -date)
@@ -72,7 +85,7 @@ def page():
     cartes, titres = [], {}
     for titre, fichiers in SECTIONS:
         for f in fichiers:
-            if not os.path.exists(f) or (f not in SELF and f not in LIVF and (os.path.basename(f).startswith(EXCLURE) or not os.path.exists(os.path.join(V, os.path.basename(f))))) or os.path.splitext(os.path.basename(f))[0] in MASQUES: continue
+            if not os.path.exists(f) or (f not in SELF and f not in LIVF and f not in ARTF and (os.path.basename(f).startswith(EXCLURE) or not os.path.exists(os.path.join(V, os.path.basename(f))))) or os.path.splitext(os.path.basename(f))[0] in MASQUES: continue
             nom = web(f)
             d = DESC.get(nom, {})
             t, txt = d.get('titre', nom.replace('_', ' ')), d.get('texte', '')
