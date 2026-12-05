@@ -47,7 +47,15 @@ def _rang(f):
 ART2 = sorted([f for f in ARTF if _rang(f)], key=_rang)
 ARTF = [f for f in ARTF if f not in ART2] + ART2   # ART2 reste dans ARTF pour l'exemption du filtre
 ART1 = [f for f in ARTF if f not in ART2]
+# Round 3 (05/12 après-midi) : les formes en « fumée 2D » (style de la vidéo envoyée à Yan), fichiers F01-F50, livraisons FUMEE_*.json
+FUMF = []
+for lv in sorted(glob.glob(os.path.join(ART_D, 'FUMEE_*.json'))):
+    for e in json.load(open(lv, encoding='utf-8')):
+        f = os.path.join(ART_D, 'rendus', e['fichier'] + '.mp4')
+        if os.path.exists(f): FUMF.append(f); DESC.setdefault(e['fichier'], {'titre': e['titre'], 'texte': e.get('texte', '')})
+FUMF.sort(key=os.path.basename)
 SECTIONS = [
+    ("Artifices en fumée 2D : 50 formes (05/12)", FUMF),
     ("Artifices round 2 : tes 9 + leurs dérivés (05/12)", ART2),
     ("Feu d'artifice : UN seul artifice, les autres formes (05/12)", ART1),
     ('Ombre → fumée : la scène enchaînée (03/12)', [os.path.join(T, '..', 'a_voir', 'SCENE1_sequence.mp4')]),
@@ -83,11 +91,13 @@ def duree(nom):
     except ValueError: return 0
 
 
+FUMN = {os.path.splitext(os.path.basename(f))[0]: k for k, f in enumerate(FUMF)}
 ARTN = {os.path.splitext(os.path.basename(f))[0]: k for k, f in enumerate(ART2 + ART1)}
 
 
 def cle(nom, mt, date):
     """Ordre : nouveaux rendus (après AVIS_LE) tout en haut, puis essais avec avis de Noé (meilleur score en haut), puis courts sans avis (récent en haut), puis compils >= 14 s (non pour l'instant, 29/11)."""
+    if nom in FUMN: return (-3, FUMN[nom], 0)   # fumée 2D : tout en haut
     if nom in ARTN: return (-2, ARTN[nom], 0)   # artifices seuls : en tête, ordre des numéros
     if nom in PRIO: return (0, -PRIO[nom], -date)
     if mt > AVIS_LE: return (-1, 0, -date)  # nouvel essai (après les avis) : tout en haut
@@ -98,7 +108,7 @@ def page():
     cartes, titres = [], {}
     for titre, fichiers in SECTIONS:
         for f in fichiers:
-            if not os.path.exists(f) or (f not in SELF and f not in LIVF and f not in ARTF and (os.path.basename(f).startswith(EXCLURE) or not os.path.exists(os.path.join(V, os.path.basename(f))))) or os.path.splitext(os.path.basename(f))[0] in MASQUES: continue
+            if not os.path.exists(f) or (f not in SELF and f not in LIVF and f not in ARTF and f not in FUMF and (os.path.basename(f).startswith(EXCLURE) or not os.path.exists(os.path.join(V, os.path.basename(f))))) or os.path.splitext(os.path.basename(f))[0] in MASQUES: continue
             nom = web(f)
             d = DESC.get(nom, {})
             t, txt = d.get('titre', nom.replace('_', ' ')), d.get('texte', '')
