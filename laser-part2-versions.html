@@ -89,11 +89,12 @@ const V=[
  {id:"v5",nom:"V5",d:"06/12 midi · fondus de couleur, jets bleus pilotés par Yan, volutes D5/D4_05, braises à gauche"},
  {id:"v6",nom:"V6",d:"06/12 · rouge au début et à la fin, jets sans mur noir, tourbillon à 1:12, doigts"},
  {id:"v7",nom:"V7",d:"06/12 · aura x3 + gerbe de flammes, bleu 0:44-1:20, étoile + lasers bleus, fin de la V2"},
- {id:"v8",nom:"V8",d:"06/12 soir · transitions 1 s, aura qui revient à 0:44, 2× plus de jets, lasers bleus aux nuages"}
+ {id:"v8",nom:"V8",d:"06/12 soir · transitions 1 s, aura qui revient à 0:44, 2× plus de jets, lasers bleus aux nuages"},
+ {id:"v9",nom:"V9",d:"06/12 nuit · rendu continu : fumée bleue née des lasers à 0:44, nuages qui se dissipent puis étoile à 1:08, flammes V2"}
 ];
 const P=[[0,"Début"],[22.5,"0:22 point dans la bouche"],[29.4,"0:29 aura"],[33.5,"0:33 gerbe"],[44.4,"0:44 bleu"],[56,"0:56 nuages"],[68,"1:08 étoile"],[72,"1:12 tourbillon"],[80,"1:20 fin rouge"]];
 const DUR=86.44,FPS=25;
-let mode="une",A="v8",B="v7",boucle=false,son="A",vit=1;
+let mode="une",A="v9",B="v8",boucle=false,son="A",vit=1;
 const $=s=>document.querySelector(s);
 const stage=$("#stage");
 let vA,vB;
