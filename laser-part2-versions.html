@@ -78,7 +78,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
  <input type="range" id="seek" min="0" max="86.44" step="0.04" value="0">
  <div class="timeline" id="marks"></div>
  <div class="row" id="passages" style="margin-top:6px"><span class="lab">Passages</span></div>
- <div class="aide">Espace = lecture/pause · ← → = 1 image · 1-6 = choisir la version A · temps = celui de la vidéo (la source commence 10 s avant)</div>
+ <div class="aide">Espace = lecture/pause · ← → = 1 image · 1-9, 0 = choisir la version A · temps = celui de la vidéo (la source commence 10 s avant)</div>
 </div>
 </div>
 
@@ -90,11 +90,12 @@ const V=[
  {id:"v6",nom:"V6",d:"06/12 · rouge au début et à la fin, jets sans mur noir, tourbillon à 1:12, doigts"},
  {id:"v7",nom:"V7",d:"06/12 · aura x3 + gerbe de flammes, bleu 0:44-1:20, étoile + lasers bleus, fin de la V2"},
  {id:"v8",nom:"V8",d:"06/12 soir · transitions 1 s, aura qui revient à 0:44, 2× plus de jets, lasers bleus aux nuages"},
- {id:"v9",nom:"V9",d:"06/12 nuit · rendu continu : fumée bleue née des lasers à 0:44, nuages qui se dissipent puis étoile à 1:08, flammes V2"}
+ {id:"v9",nom:"V9",d:"06/12 nuit · rendu continu : fumée bleue née des lasers à 0:44, nuages qui se dissipent puis étoile à 1:08, flammes V2"},
+ {id:"v10",nom:"V10",d:"07/12 nuit · tout en rouges, effets ralentis x2 dans les simulations (même durée), sans nuages ni jets, étoile rouge et or à 1:02, fin fusionnée dès 1:11, sans musique"}
 ];
-const P=[[0,"Début"],[22.5,"0:22 point dans la bouche"],[29.4,"0:29 aura"],[33.5,"0:33 gerbe"],[44.4,"0:44 bleu"],[56,"0:56 nuages"],[68,"1:08 étoile"],[72,"1:12 tourbillon"],[80,"1:20 fin rouge"]];
+const P=[[0,"Début"],[22.5,"0:22 point dans la bouche"],[29.4,"0:29 aura"],[33.5,"0:33 gerbe"],[44.4,"0:44 bleu"],[56,"0:56 nuages"],[68,"1:08 étoile"],[72,"1:12 tourbillon"],[80,"1:20 fin rouge"],[62,"1:02 étoile (V10)"],[71,"1:11 fin (V10)"]].sort((a,b)=>a[0]-b[0]);
 const DUR=86.44,FPS=25;
-let mode="une",A="v9",B="v8",boucle=false,son="A",vit=1;
+let mode="une",A="v10",B="v9",boucle=false,son="A",vit=1;
 const $=s=>document.querySelector(s);
 const stage=$("#stage");
 let vA,vB;
@@ -166,7 +167,7 @@ addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"&&e.key!==" ")return
  if(e.key===" "){e.preventDefault();vA.paused?play():pause()}
  else if(e.key==="ArrowLeft"){pause();seek(vA.currentTime-1/FPS)}
  else if(e.key==="ArrowRight"){pause();seek(vA.currentTime+1/FPS)}
- else if(/^[1-6]$/.test(e.key)){A=V[+e.key-1].id;build()}});
+ else if(/^[0-9]$/.test(e.key)&&V[(+e.key+9)%10]){A=V[(+e.key+9)%10].id;build()}});
 build();
 </script>
 </body>
