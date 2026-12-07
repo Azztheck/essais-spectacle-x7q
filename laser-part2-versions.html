@@ -91,11 +91,12 @@ const V=[
  {id:"v7",nom:"V7",d:"06/12 · aura x3 + gerbe de flammes, bleu 0:44-1:20, étoile + lasers bleus, fin de la V2"},
  {id:"v8",nom:"V8",d:"06/12 soir · transitions 1 s, aura qui revient à 0:44, 2× plus de jets, lasers bleus aux nuages"},
  {id:"v9",nom:"V9",d:"06/12 nuit · rendu continu : fumée bleue née des lasers à 0:44, nuages qui se dissipent puis étoile à 1:08, flammes V2"},
- {id:"v10",nom:"V10",d:"07/12 nuit · tout en rouges, effets ralentis x2 dans les simulations (même durée), sans nuages ni jets, étoile rouge et or à 1:02, fin fusionnée dès 1:11, sans musique"}
+ {id:"v10",nom:"V10",d:"07/12 nuit · tout en rouges, effets ralentis x2 dans les simulations (même durée), sans nuages ni jets, étoile rouge et or à 1:02, fin fusionnée dès 1:11, sans musique"},
+ {id:"v11",nom:"V11",d:"07/12 matin · comme la V10, mais la fumée grenat continue sans coupure jusqu'à l'étoile (1:07,8 comme la V9), volutes de l'étoile nées de cette fumée, fin au timing exact de la V9 (1:20), sans musique"}
 ];
-const P=[[0,"Début"],[22.5,"0:22 point dans la bouche"],[29.4,"0:29 aura"],[33.5,"0:33 gerbe"],[44.4,"0:44 bleu"],[56,"0:56 nuages"],[68,"1:08 étoile"],[72,"1:12 tourbillon"],[80,"1:20 fin rouge"],[62,"1:02 étoile (V10)"],[71,"1:11 fin (V10)"]].sort((a,b)=>a[0]-b[0]);
+const P=[[0,"Début"],[22.5,"0:22 point dans la bouche"],[29.4,"0:29 aura"],[33.5,"0:33 gerbe"],[44.4,"0:44 bleu"],[56,"0:56 nuages"],[68,"1:08 étoile"],[72,"1:12 tourbillon"],[80,"1:20 fin rouge"],[62,"1:02 étoile (V10)"],[71,"1:11 fin (V10)"],[58,"0:58 fumée continue (V11)"]].sort((a,b)=>a[0]-b[0]);
 const DUR=86.44,FPS=25;
-let mode="une",A="v10",B="v9",boucle=false,son="A",vit=1;
+let mode="une",A="v11",B="v10",boucle=false,son="A",vit=1;
 const $=s=>document.querySelector(s);
 const stage=$("#stage");
 let vA,vB;
