@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Ombre scène 1 : nouveau cadrage</title><style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#26262c 0,#060607 55%) fixed,#060607;color:rgba(255,255,255,.94);
+font:15px/1.45 -apple-system,"SF Pro Text","Segoe UI Variable","Segoe UI",sans-serif}
+header{padding:28px 18px 8px;max-width:1300px;margin:auto}h1{font-size:26px;margin:0 0 6px}
+header p{margin:4px 0;color:rgba(255,255,255,.8);max-width:760px}
+main{max-width:1300px;margin:auto;padding:0 18px 60px}
+h2{font-size:20px;margin:30px 0 2px}.sous{margin:0 0 12px;color:rgba(255,255,255,.75)}
+figure{margin:0;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+video{display:block;width:100%;background:#000}
+a{color:#fff}
+</style></head><body>
+<header><h1>Ombre, scène 1 : nouveau cadrage</h1>
+<p>Le cadre va maintenant d'un bord du tissu à l'autre, le bas du cadre = le bas du tissu, et on a ajouté du blanc en haut pour garder le 16:9.</p>
+<p>Si c'est bon pour toi, on fait pareil sur les 4 autres.</p></header>
+<main>
+<h2>Comparaison</h2><p class="sous">À gauche ta vidéo avec le cadre en rouge, à droite le résultat nettoyé</p>
+<figure><video src="v/ombre/scene1_comparaison.mp4" poster="v/ombre/scene1_comparaison.jpg" controls muted playsinline preload="metadata"></video></figure>
+<h2>Version finale</h2><p class="sous">Celle à mettre dans le montage (<a href="v/ombre/scene1_final.mp4" download>télécharger</a>)</p>
+<figure><video src="v/ombre/scene1_final.mp4" poster="v/ombre/scene1_final.jpg" controls muted playsinline preload="metadata"></video></figure>
+</main>
+<script>document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()})));</script>
+</body></html>
