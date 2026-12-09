@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Perso et fumée : les 4 versions côte à côte</title><style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#26262c 0,#060607 55%) fixed,#060607;color:rgba(255,255,255,.94);
+font:15px/1.45 -apple-system,"SF Pro Text","Segoe UI Variable","Segoe UI",sans-serif}
+header{padding:28px 18px 8px;max-width:1500px;margin:auto}h1{font-size:26px;margin:0 0 6px}
+header p{margin:4px 0;color:rgba(255,255,255,.8);max-width:820px}
+main{max-width:1500px;margin:auto;padding:0 18px 60px}
+figure{margin:14px 0 0;border-radius:16px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.1)}
+video{display:block;width:100%;background:#000}
+ol{margin:14px 0 0;padding-left:22px;color:rgba(255,255,255,.85)}li{margin:3px 0}
+.bt{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;font-weight:600;margin:12px 8px 0 0;cursor:pointer;font-size:15px}
+.bt:hover{background:rgba(255,255,255,.2)}
+</style></head><body>
+<header><h1>Perso et fumée : les 4 versions côte à côte</h1>
+<p>Les 4 vidéos tournent ensemble, parfaitement synchronisées. Mets en plein écran pour bien comparer.</p></header>
+<main>
+<figure><video id="v" src="v/perso_fumee_cmp/comparaison.mp4" poster="v/perso_fumee_cmp/comparaison.jpg" controls playsinline preload="metadata"></video></figure>
+<button class="bt" id="pe">⛶ Plein écran</button><a class="bt" href="v/perso_fumee_cmp/comparaison.mp4" download>Télécharger</a>
+<ol>
+<li>La vidéo d’origine</li>
+<li>La version de ce matin : nouveau cadrage (le tissu d’un bord à l’autre), l’ombre est coupée net en haut quand elle sort du tissu</li>
+<li>Le même nouveau cadrage, mais l’ombre est prolongée jusqu’en haut de l’image</li>
+<li>L’ancien cadrage, plus zoomé : l’ombre touche directement le haut de l’image</li>
+</ol>
+</main>
+<script>
+const v=document.getElementById('v');
+document.getElementById('pe').onclick=()=>{const f=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen;if(f)f.call(v);v.play()};
+</script>
+</body></html>
