@@ -42,6 +42,18 @@ h1{font-size:26px;margin:0 0 4px}
 .dl:hover{background:#ddd}
 .dl.sec{background:rgba(255,255,255,.12);color:#fff;border:1px solid var(--bord)}
 .info{color:var(--txt2);font-size:14px}
+/* ressources */
+details.res{margin-top:22px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--bord)}
+details.res summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none}
+details.res summary::-webkit-details-marker{display:none}
+details.res summary::after{content:"▾";float:right;transition:transform .2s;opacity:.6}
+details.res[open] summary::after{transform:rotate(180deg)}
+.resc{padding:0 16px 16px}
+.rl,.cl{margin:0;padding-left:20px}.rl li{margin:8px 0}
+.rl a{color:#6cb4ff;font-weight:600;text-decoration:none}.rl a:hover{text-decoration:underline}
+.site{color:var(--txt2);font-size:13px}.us{color:var(--txt2);font-size:13px;margin-top:2px}
+.cs{margin:14px 0 4px;font-weight:600}.cl{color:var(--txt2);font-size:14px}
+.resc .dl{font:inherit;cursor:pointer;margin-top:10px}
 </style></head><body>
 <div class="wrap">
 <h1>Les scènes : dernières versions</h1>
@@ -51,8 +63,10 @@ h1{font-size:26px;margin:0 0 4px}
 </div>
 <script>
 const S=[
- {id:"laser",nom:"Laser part 2",titre:"Laser part 2 · V13",desc:"La V12 corrigée : la fumée et les volutes restent vivantes jusqu'à la fin, retour rouge progressif, puis le rideau brûlé. Sans musique.",
-  v:[{nom:"V13",src:"v/scenes/laser_v13.mp4",img:"v/scenes/laser_v13.jpg",dl:"laser_part2_V13.mp4",d:"1 min 56"}]},
+ {id:"laser",nom:"Laser",titre:"Laser · V13",desc:"La V12 corrigée : la fumée et les volutes restent vivantes jusqu'à la fin, retour rouge progressif, puis le rideau brûlé. Sans musique.",
+  v:[{nom:"V13",src:"v/scenes/laser_v13.mp4",img:"v/scenes/laser_v13.jpg",dl:"laser_V13.mp4",d:"1 min 56"}]},
+ {id:"particules",nom:"Particules",titre:"Particules · V17",desc:"La nuée de points complète (vortex, balles, chapeau, fumée serpent, chevelure), sans Yan devant. Sans son.",
+  v:[{nom:"V17",src:"v/scenes/particules_v17.mp4",img:"v/scenes/particules_v17.jpg",dl:"particules_V17.mp4",hd:"https://github.com/Azztheck/essais-spectacle-x7q/releases/download/scenes-hd/particules_V17_HD.mp4",d:"3 min 46 · lecteur en 720p, téléchargement en HD (518 Mo)"}]},
  {id:"perso",nom:"Perso fumée",titre:"Perso fumée · version 4",desc:"L'ancien cadrage, plus zoomé : l'ombre touche directement le haut de l'image. En noir et gris.",
   v:[{nom:"Version 4",src:"v/scenes/perso_fumee_v4.mp4",img:"v/scenes/perso_fumee_v4.jpg",dl:"perso_fumee_version4.mp4",d:"1 min 24"}]},
  {id:"feu",nom:"Feu d'artifice",titre:"Feu d'artifice",desc:"Les trois durées possibles.",
@@ -107,7 +121,9 @@ S.forEach(s=>{
  if(s.tout){const a=document.createElement("a");a.className="dl sec";a.href="#";a.textContent="⬇ Tout télécharger ("+s.v.length+")";
   a.onclick=e=>{e.preventDefault();s.v.forEach((x,k)=>setTimeout(()=>{const l=document.createElement("a");l.href=x.src;l.download=x.dl;document.body.appendChild(l);l.click();l.remove()},k*900))};pied.appendChild(a)}
  pied.appendChild(info);sec.appendChild(pied);
- const choisir=i=>{const x=s.v[i];pl.charger(x);dl.href=x.src;dl.download=x.dl;dl.textContent="⬇ Télécharger"+(s.v.length>1?" "+x.nom:"");info.textContent=x.d;
+ const res=document.createElement("details");res.className="res";res.dataset.id=s.id;
+ res.innerHTML='<summary>📂 Ressources utilisées pour cette scène</summary><div class="resc">Chargement…</div>';sec.appendChild(res);
+ const choisir=i=>{const x=s.v[i];pl.charger(x);dl.href=x.hd||x.src;dl.download=x.dl;dl.textContent="⬇ Télécharger"+(s.v.length>1?" "+x.nom:"");info.textContent=x.d;
   chips.querySelectorAll(".chip").forEach((c,k)=>c.classList.toggle("on",k===i))};
  s.v.forEach((x,i)=>{const c=document.createElement("button");c.className="chip";c.textContent=x.nom;c.onclick=()=>choisir(i);chips.appendChild(c)});
  choisir(0);panels.appendChild(sec);
@@ -117,6 +133,18 @@ function ouvrir(id){if(!S.some(s=>s.id===id))id=S[0].id;tous.forEach(v=>v.pause(
  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+id));
  history.replaceState(null,"","#"+id)}
 ouvrir(location.hash.slice(1));
+const esc=t=>String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+fetch("ressources.json?v="+Date.now()).then(r=>r.json()).then(R=>{
+ document.querySelectorAll("details.res").forEach(d=>{const x=R[d.dataset.id],c=d.querySelector(".resc");
+  if(!x){c.textContent="Pas encore renseigné.";return}
+  let h="";
+  if(x.ressources&&x.ressources.length){h+='<ul class="rl">'+x.ressources.map(r=>`<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.nom)}</a> <span class="site">${esc(r.site)}${r.licence?" · "+esc(r.licence):""}</span>${r.usage?'<div class="us">'+esc(r.usage)+'</div>':""}</li>`).join("")+"</ul>";
+   h+=`<button class="dl sec ouvtout">↗ Ouvrir les ${x.ressources.length} liens</button>`}
+  else h+='<p class="us">Aucune ressource externe.</p>';
+  if(x.code_seul&&x.code_seul.length)h+='<p class="cs">Fait entièrement par code (pas de lien) :</p><ul class="cl">'+x.code_seul.map(t=>"<li>"+esc(t)+"</li>").join("")+"</ul>";
+  c.innerHTML=h;
+  const b=c.querySelector(".ouvtout");if(b)b.onclick=()=>x.ressources.forEach(r=>window.open(r.url,"_blank"));
+ })}).catch(()=>document.querySelectorAll(".resc").forEach(c=>c.textContent="Pas encore renseigné."));
 addEventListener("keydown",e=>{if(e.key===" "){const v=document.querySelector(".panel.on video");if(v){e.preventDefault();v.paused?v.play():v.pause()}}});
 </script>
 </body></html>
