@@ -122,7 +122,7 @@ S.forEach(s=>{
   a.onclick=e=>{e.preventDefault();s.v.forEach((x,k)=>setTimeout(()=>{const l=document.createElement("a");l.href=x.src;l.download=x.dl;document.body.appendChild(l);l.click();l.remove()},k*900))};pied.appendChild(a)}
  pied.appendChild(info);sec.appendChild(pied);
  const res=document.createElement("details");res.className="res";res.dataset.id=s.id;
- res.innerHTML='<summary>📂 Ressources utilisées pour cette scène</summary><div class="resc">Chargement…</div>';sec.appendChild(res);
+ res.innerHTML='<summary>📂 Les pages de choix et les versions</summary><div class="resc">Chargement…</div>';sec.appendChild(res);
  const choisir=i=>{const x=s.v[i];pl.charger(x);dl.href=x.hd||x.src;dl.download=x.dl;dl.textContent="⬇ Télécharger"+(s.v.length>1?" "+x.nom:"");info.textContent=x.d;
   chips.querySelectorAll(".chip").forEach((c,k)=>c.classList.toggle("on",k===i))};
  s.v.forEach((x,i)=>{const c=document.createElement("button");c.className="chip";c.textContent=x.nom;c.onclick=()=>choisir(i);chips.appendChild(c)});
@@ -133,18 +133,21 @@ function ouvrir(id){if(!S.some(s=>s.id===id))id=S[0].id;tous.forEach(v=>v.pause(
  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+id));
  history.replaceState(null,"","#"+id)}
 ouvrir(location.hash.slice(1));
-const esc=t=>String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-fetch("ressources.json?v="+Date.now()).then(r=>r.json()).then(R=>{
- document.querySelectorAll("details.res").forEach(d=>{const x=R[d.dataset.id],c=d.querySelector(".resc");
-  if(!x){c.textContent="Pas encore renseigné.";return}
-  let h="";
-  if(x.ressources&&x.ressources.length){h+='<ul class="rl">'+x.ressources.map(r=>`<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.nom)}</a> <span class="site">${esc(r.site)}${r.licence?" · "+esc(r.licence):""}</span>${r.usage?'<div class="us">'+esc(r.usage)+'</div>':""}</li>`).join("")+"</ul>";
-   h+=`<button class="dl sec ouvtout">↗ Ouvrir les ${x.ressources.length} liens</button>`}
-  else h+='<p class="us">Aucune ressource externe.</p>';
-  if(x.code_seul&&x.code_seul.length)h+='<p class="cs">Fait entièrement par code (pas de lien) :</p><ul class="cl">'+x.code_seul.map(t=>"<li>"+esc(t)+"</li>").join("")+"</ul>";
-  c.innerHTML=h;
-  const b=c.querySelector(".ouvtout");if(b)b.onclick=()=>x.ressources.forEach(r=>window.open(r.url,"_blank"));
- })}).catch(()=>document.querySelectorAll(".resc").forEach(c=>c.textContent="Pas encore renseigné."));
+const PG={
+ laser:[["laser-part2-versions.html","Toutes les versions (V2 → V13)","une par une, côte à côte ou en rideau, avec les passages"],
+  ["laser-part2-essais.html","Les essais de la nuit","les extraits proposés pour choisir les effets"],
+  ["laser-part2.html","La première page","l'ancienne version complète (V9)"]],
+ particules:[["gardes.html#V17_video18_complete","La V17 dans les essais gardés","avec tous les essais qu'on avait gardés"],
+  ["index.html","Tous les essais vidéo","les essais numérotés de toutes les scènes"],
+  ["a-repondre.html","Les essais à commenter",""]],
+ perso:[["perso-fumee.html","Les choix passage par passage","les versions proposées pour chaque moment"],
+  ["perso-fumee-comparaison.html","Les 4 versions côte à côte","origine, nouveau cadrage, ombre prolongée, ancien cadrage (= la version 4)"]],
+ feu:[["selection-artifices.html","La sélection des artifices","le catalogue où on a choisi les artifices"],
+  ["feu-artifice.html","La version 1 min 30",""],
+  ["feu-artifice-long.html","Les versions longues","2 min, 2 min 30 et 3 min sur une page"]],
+ ombres:[["ombre.html","Les 5 vidéos avec la comparaison","ta vidéo avec le cadre en rouge | le résultat"]]};
+document.querySelectorAll("details.res").forEach(d=>{const l=PG[d.dataset.id]||[];
+ d.querySelector(".resc").innerHTML='<ul class="rl">'+l.map(([u,t,x])=>`<li><a href="${u}" target="_blank">${t}</a>${x?'<div class="us">'+x+'</div>':""}</li>`).join("")+"</ul>"});
 addEventListener("keydown",e=>{if(e.key===" "){const v=document.querySelector(".panel.on video");if(v){e.preventDefault();v.paused?v.play():v.pause()}}});
 </script>
 </body></html>
