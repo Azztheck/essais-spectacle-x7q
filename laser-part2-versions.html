@@ -93,11 +93,12 @@ const V=[
  {id:"v9",nom:"V9",d:"06/12 nuit · rendu continu : fumée bleue née des lasers à 0:44, nuages qui se dissipent puis étoile à 1:08, flammes V2"},
  {id:"v10",nom:"V10",d:"07/12 nuit · tout en rouges, effets ralentis x2 dans les simulations (même durée), sans nuages ni jets, étoile rouge et or à 1:02, fin fusionnée dès 1:11, sans musique"},
  {id:"v11",nom:"V11",d:"07/12 matin · comme la V10, mais la fumée grenat continue sans coupure jusqu'à l'étoile (1:07,8 comme la V9), volutes de l'étoile nées de cette fumée, fin au timing exact de la V9 (1:20), sans musique"},
- {id:"v12",nom:"V12",d:"09/12 nuit · comme la V11 jusqu'à la sortie de Yan (1:22), puis 30 s de plus sans lui : la fumée grenat et les volutes continuent là où étaient ses mains, volutes or qui en naissent, braises et étoile sang/or, retour rouge, puis la fin de la V11 (rideau brûlé) décalée de 30 s, sans musique"}
+ {id:"v12",nom:"V12",d:"09/12 nuit · comme la V11 jusqu'à la sortie de Yan (1:22), puis 30 s de plus sans lui : la fumée grenat et les volutes continuent là où étaient ses mains, volutes or qui en naissent, braises et étoile sang/or, retour rouge, puis la fin de la V11 (rideau brûlé) décalée de 30 s, sans musique"},
+ {id:"v13",nom:"V13",d:"09/12 matin · V12 corrigée : la fumée et les volutes restent vivantes jusqu'à la fin et prennent plus d'écran, retour rouge progressif sur 5,5 s, puis le rideau brûlé, sans musique"}
 ];
-const P=[[0,"Début"],[22.5,"0:22 point dans la bouche"],[29.4,"0:29 aura"],[33.5,"0:33 gerbe"],[44.4,"0:44 bleu"],[56,"0:56 nuages"],[68,"1:08 étoile"],[72,"1:12 tourbillon"],[80,"1:20 fin rouge"],[62,"1:02 étoile (V10)"],[71,"1:11 fin (V10)"],[58,"0:58 fumée continue (V11)"],[82.5,"1:22 tenue sans Yan (V12)"],[93,"1:33 volutes or (V12)"],[98,"1:38 braises, étoile (V12)"],[112,"1:52 rideau (V12)"]].sort((a,b)=>a[0]-b[0]);
+const P=[[0,"Début"],[22.5,"0:22 point dans la bouche"],[29.4,"0:29 aura"],[33.5,"0:33 gerbe"],[44.4,"0:44 bleu"],[56,"0:56 nuages"],[68,"1:08 étoile"],[72,"1:12 tourbillon"],[80,"1:20 fin rouge"],[62,"1:02 étoile (V10)"],[71,"1:11 fin (V10)"],[58,"0:58 fumée continue (V11)"],[82.5,"1:22 tenue sans Yan (V12)"],[93,"1:33 volutes or (V12)"],[98,"1:38 braises, étoile (V12)"],[112,"1:52 rideau (V12)"],[100,"1:40 fumée plein écran (V13)"]].sort((a,b)=>a[0]-b[0]);
 let DUR=116.44;const FPS=25;
-let mode="une",A="v12",B="v11",boucle=false,son="A",vit=1;
+let mode="une",A="v13",B="v12",boucle=false,son="A",vit=1;
 const $=s=>document.querySelector(s);
 const stage=$("#stage");
 let vA,vB;
